@@ -254,9 +254,6 @@ function UsuariosDashboard() {
 
 
 
-useEffect(() => {
-  import("bootstrap/dist/js/bootstrap.bundle.min.js");
-}, []);
 
     return (
         <>
@@ -300,9 +297,10 @@ useEffect(() => {
                                     {loadingGetUsuarioById ? "Searching..." : "Search"}
                                 </button>
 
-                            </form>
 
+                            </form>
                            
+
 
                             <button
                                 className="navbar-toggler d-md-none collapsed"
@@ -429,8 +427,8 @@ useEffect(() => {
                                                         {loadingPost || loadingPut
                                                             ? "Saving..."
                                                             : selectedUsers && selectedUsers.length > 0
-                                                            ? "Guardar"
-                                                            : "Crear"}
+                                                                ? "Guardar"
+                                                                : "Crear"}
                                                     </button>
                                                 </div>
 

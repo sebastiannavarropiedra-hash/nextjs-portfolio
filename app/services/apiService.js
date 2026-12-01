@@ -14,6 +14,11 @@
 
 const API_BASE_URL = "https://backendportfolio-8r5l.onrender.com/api";
 
+const apiFetch = (url, options = {}) => fetch(url, {
+  ...options,
+  credentials: "include",
+});
+
 const readResponse = async (response) => {
   const data = await response.json().catch(() => null);
 
@@ -30,7 +35,7 @@ const readResponse = async (response) => {
  * Used to verify the backend is running and accessible
  */
 export const testApi = async () => {
-  const response = await fetch(`${API_BASE_URL}/test`);
+  const response = await apiFetch(`${API_BASE_URL}/test`);
   return readResponse(response);
 };
 
@@ -41,7 +46,7 @@ export const testApi = async () => {
  * Returns: Response with created user data
  */
 export const crearUsuario = async (userData) => {
-  const response = await fetch(`${API_BASE_URL}/usuarios`, {
+  const response = await apiFetch(`${API_BASE_URL}/usuarios`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(userData),
@@ -55,7 +60,7 @@ export const crearUsuario = async (userData) => {
  * Returns: Array of users with their data
  */
 export const getUsuarios = async () => {
-  const response = await fetch(`${API_BASE_URL}/usuarios`);
+  const response = await apiFetch(`${API_BASE_URL}/usuarios`);
   return readResponse(response);
 };
 
@@ -66,7 +71,7 @@ export const getUsuarios = async () => {
  * Returns: User object wrapped in datos array
  */
 export const getUsuarioById = async (id) => {
-  const response = await fetch(`${API_BASE_URL}/usuarios/${id}`);
+  const response = await apiFetch(`${API_BASE_URL}/usuarios/${id}`);
   return readResponse(response);
 };
 
@@ -77,7 +82,7 @@ export const getUsuarioById = async (id) => {
  * Returns: Response with update status
  */
 export const updateUsuario = async (userData) => {
-  const response = await fetch(`${API_BASE_URL}/update`, {
+  const response = await apiFetch(`${API_BASE_URL}/update`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(userData),
@@ -92,7 +97,7 @@ export const updateUsuario = async (userData) => {
  * User can be reactivated later
  */
 export const deleteLogico = async (id) => {
-  const response = await fetch(`${API_BASE_URL}/usuarios/logico/${id}`, {
+  const response = await apiFetch(`${API_BASE_URL}/usuarios/logico/${id}`, {
     method: "DELETE",
   });
   return readResponse(response);
@@ -104,7 +109,7 @@ export const deleteLogico = async (id) => {
  * Sets Estado back to true for an inactive user
  */
 export const reactivarUsuario = async (id) => {
-  const response = await fetch(`${API_BASE_URL}/usuarios/reactivar/${id}`, {
+  const response = await apiFetch(`${API_BASE_URL}/usuarios/reactivar/${id}`, {
     method: "PUT",
   });
   return readResponse(response);
@@ -117,14 +122,14 @@ export const reactivarUsuario = async (id) => {
  * Use logical delete (deleteLogico) if you need to preserve data
  */
 export const deleteFisico = async (id) => {
-  const response = await fetch(`${API_BASE_URL}/usuarios/fisico/${id}`, {
+  const response = await apiFetch(`${API_BASE_URL}/usuarios/fisico/${id}`, {
     method: "DELETE",
   });
   return readResponse(response);
 };
 
- export async function sendEmail(emailData) {
-  const response = await fetch(`${API_BASE_URL}/sendemail`, {
+export async function sendEmail(emailData) {
+  const response = await apiFetch(`${API_BASE_URL}/sendemail`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(emailData),
@@ -133,3 +138,25 @@ export const deleteFisico = async (id) => {
   const json = await response.json().catch(() => null);
   return { ok: response.ok, status: response.status, body: json };
 }
+
+export const login = async (email, password) => {
+  const response = await apiFetch(`${API_BASE_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
+
+  return readResponse(response);
+};
+
+export const getSession = async () => {
+  const response = await apiFetch(`${API_BASE_URL}/auth/session`);
+  return readResponse(response);
+};
+
+export const logout = async () => {
+  const response = await apiFetch(`${API_BASE_URL}/auth/logout`, {
+    method: "POST",
+  });
+  return readResponse(response);
+};
