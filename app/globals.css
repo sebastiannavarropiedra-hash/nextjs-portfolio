@@ -1,3 +1,4 @@
+/* Colores y tipografía que se reutilizan en toda la aplicación. */
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -45,6 +46,7 @@
   width: 100%;
 }
 
+/* Al activar esta clase, la página cambia a una paleta oscura. */
 .dark-mode {
   --text: #ffffff;
   --text-h: #f3f4f6;
@@ -88,6 +90,7 @@
 
 
 
+/* Mantiene el contenido centrado y usa el alto disponible de la ventana. */
 #root {
   width: 1126px;
   max-width: 100%;

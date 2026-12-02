@@ -1,6 +1,8 @@
 import yoimage from '../assets/YO.jpg'
 import '../Styles/user.css'
+// Este objeto reúne el texto y las imágenes que se muestran en el portafolio.
 const INFO = {
+	// Datos generales que pueden reutilizar distintas páginas.
 	main: {
 		title: "FullStackFolio",
 		name: "Sebastian Navarro",
@@ -11,12 +13,14 @@ const INFO = {
 
 
 
+	// Texto principal de la portada.
 	homepage: {
 		title: "Full-stack web and mobile app developer.",
 		description:
 			"Hi, I’m Sebastian — a full‑stack developer in the final stretch of my Computer Engineering degree. I love building web and mobile applications that are not only functional but also intuitive and enjoyable to use. My focus is on blending front‑end creativity with back‑end logic to deliver solutions that feel seamless for both users and businesses. As I continue learning and growing, I’m excited to take on new challenges, collaborate with others, and turn ideas into impactful digital experiences.",
 	},
 
+	// Información que aparece en la sección "About Me".
 	about: {
 		title: "About Me",
 		Subtitle: "I’m Sebastian I live in Costa Rica where I seek to improve my skills and grow as a developer.",
@@ -26,6 +30,7 @@ const INFO = {
 	},
 
 
+	// La lista de experiencia se muestra en el orden en que aparece aquí.
 	experience: [
 		{
 			Job: "Job1",
@@ -67,6 +72,7 @@ const INFO = {
 		}
 	],
 
+	// Estudios y cursos que se muestran en la página de presentación.
 	education: [
 		{
 			degree: "-Bachelor in Computer Engineering",
@@ -90,6 +96,7 @@ const INFO = {
 		},
 	],
 
+	// Descripción del proyecto que se presenta en el dashboard.
 	projects: [
 		{
 			title: "User Management Dashboard",

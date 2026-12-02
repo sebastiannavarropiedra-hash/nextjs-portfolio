@@ -5,6 +5,7 @@ import ContactContent from '../Components/ContactContent';
 import '../Styles/Contact.css';
 import ParticlesBackground from '../Components/ParticlesBackground';
 
+// Combina el formulario de contacto con la navegación y el pie de página.
 function Contact() {
     return (
         <>
@@ -13,6 +14,7 @@ function Contact() {
 
                 <Navbar active="Contact" />
 
+                {/* El formulario y las redes se mantienen juntos en este componente. */}
                 <div className="ContactContent">
                     <ContactContent />
                 </div>

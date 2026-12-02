@@ -1,24 +1,13 @@
-/**
- * API Service Module
- * 
- * This module centralizes all API calls to the backend.
- * All fetch requests go through these functions to avoid code duplication.
- * Base URL is configured once here, making it easy to change if needed.
- * 
- * Benefits:
- * - Single source of truth for API endpoints
- * - Easy maintenance and updates
- * - Consistent error handling
- * - Reusable across all components
- */
-
+// Aquí reunimos las llamadas al backend para que los componentes las puedan reutilizar.
 const API_BASE_URL = "/api/backend";
 
+// Incluimos las cookies porque ahí viaja la sesión de la persona que inició sesión.
 const apiFetch = (url, options = {}) => fetch(url, {
   ...options,
   credentials: "include",
 });
 
+// Convierte la respuesta en datos y avisa cuando el servidor devuelve un error.
 const readResponse = async (response) => {
   const data = await response.json().catch(() => null);
 
@@ -29,22 +18,13 @@ const readResponse = async (response) => {
   return data;
 };
 
-/**
- * Test the API connection
- * Endpoint: GET /test
- * Used to verify the backend is running and accessible
- */
+// Comprueba si el backend está disponible.
 export const testApi = async () => {
   const response = await apiFetch(`${API_BASE_URL}/test`);
   return readResponse(response);
 };
 
-/**
- * Create a new user
- * Endpoint: POST /api/usuarios
- * Expected body: { Nombre_Usuario, Credencial_Espacial, ID_Perfil }
- * Returns: Response with created user data
- */
+// Envía los datos de una persona nueva.
 export const crearUsuario = async (userData) => {
   const response = await apiFetch(`${API_BASE_URL}/usuarios`, {
     method: "POST",
@@ -54,33 +34,19 @@ export const crearUsuario = async (userData) => {
   return readResponse(response);
 };
 
-/**
- * Fetch all users from the database
- * Endpoint: GET /api/usuarios
- * Returns: Array of users with their data
- */
+// Pide la lista de personas guardadas.
 export const getUsuarios = async () => {
   const response = await apiFetch(`${API_BASE_URL}/usuarios`);
   return readResponse(response);
 };
 
-/**
- * Fetch a single user by their ID
- * Endpoint: GET /api/usuarios/:id
- * Params: id - User ID to search for
- * Returns: User object wrapped in datos array
- */
+// Busca una persona usando su número de usuario.
 export const getUsuarioById = async (id) => {
   const response = await apiFetch(`${API_BASE_URL}/usuarios/${id}`);
   return readResponse(response);
 };
 
-/**
- * Update an existing user
- * Endpoint: PUT /api/update
- * Expected body: { ID_Usuario, Nombre_Usuario, Credencial_Espacial, ID_Perfil }
- * Returns: Response with update status
- */
+// Envía al backend los datos actualizados de una persona.
 export const updateUsuario = async (userData) => {
   const response = await apiFetch(`${API_BASE_URL}/update`, {
     method: "PUT",
@@ -90,12 +56,7 @@ export const updateUsuario = async (userData) => {
   return readResponse(response);
 };
 
-/**
- * Logical delete - Mark user as inactive (soft delete)
- * Endpoint: DELETE /api/usuarios/logico/:id
- * This doesn't remove data from database, just sets Estado to false
- * User can be reactivated later
- */
+// Desactiva el registro sin borrar sus datos.
 export const deleteLogico = async (id) => {
   const response = await apiFetch(`${API_BASE_URL}/usuarios/logico/${id}`, {
     method: "DELETE",
@@ -103,11 +64,7 @@ export const deleteLogico = async (id) => {
   return readResponse(response);
 };
 
-/**
- * Reactivate a deactivated user
- * Endpoint: PUT /api/usuarios/reactivar/:id
- * Sets Estado back to true for an inactive user
- */
+// Vuelve a activar un registro que estaba inactivo.
 export const reactivarUsuario = async (id) => {
   const response = await apiFetch(`${API_BASE_URL}/usuarios/reactivar/${id}`, {
     method: "PUT",
@@ -115,12 +72,7 @@ export const reactivarUsuario = async (id) => {
   return readResponse(response);
 };
 
-/**
- * Physical delete - Permanently remove user from database (hard delete)
- * Endpoint: DELETE /api/usuarios/fisico/:id
- * WARNING: This action is permanent and cannot be undone
- * Use logical delete (deleteLogico) if you need to preserve data
- */
+// Borra el registro de forma permanente; esta acción no se puede deshacer.
 export const deleteFisico = async (id) => {
   const response = await apiFetch(`${API_BASE_URL}/usuarios/fisico/${id}`, {
     method: "DELETE",
@@ -135,10 +87,12 @@ export async function sendEmail(emailData) {
     body: JSON.stringify(emailData),
   });
 
+  // Devolvemos también el estado HTTP para que el formulario explique el resultado.
   const json = await response.json().catch(() => null);
   return { ok: response.ok, status: response.status, body: json };
 }
 
+// Inicia sesión; el navegador recibe la cookie de sesión desde la ruta de Next.js.
 export const login = async (email, password) => {
   const response = await apiFetch(`${API_BASE_URL}/auth/login`, {
     method: "POST",
@@ -149,6 +103,7 @@ export const login = async (email, password) => {
   return readResponse(response);
 };
 
+// Comprueba si la cookie actual corresponde a una sesión válida.
 export const getSession = async () => {
   const response = await apiFetch(`${API_BASE_URL}/auth/session`);
 
@@ -159,6 +114,7 @@ export const getSession = async () => {
   return readResponse(response);
 };
 
+// Cierra la sesión en el backend y pide que se elimine la cookie.
 export const logout = async () => {
   const response = await apiFetch(`${API_BASE_URL}/auth/logout`, {
     method: "POST",

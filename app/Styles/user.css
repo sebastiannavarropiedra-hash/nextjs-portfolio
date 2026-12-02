@@ -1,3 +1,4 @@
+/* Colores compartidos por el texto de perfil, experiencia y estudios. */
 :root {
   --user-accent: #b54708;
   --user-accent-soft: rgba(181, 71, 8, 0.1);
@@ -6,6 +7,7 @@
   --user-surface: var(--bg, #fff);
 }
 
+/* Ajusta esos colores cuando la persona elige el tema oscuro. */
 .dark-mode {
   --user-accent: #ff9a5c;
   --user-accent-soft: rgba(255, 154, 92, 0.12);

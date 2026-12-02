@@ -2,9 +2,12 @@ import React from "react";
 import Image from "next/image";
 import INFO from "../Data/user";
 import "../Styles/AboutmeContent.css";
+
+// Muestra los datos personales, la experiencia y los estudios.
 function AboutmeContent() {
     return (
         <>
+            {/* Primera parte: descripción personal y foto. */}
             <div className="AboutmeContentContainerone row">
                 <div className="Aboutmefirstarea col-md-5">
                     <div className="AboutmeTitle">
@@ -27,6 +30,7 @@ function AboutmeContent() {
 
             </div>
 
+            {/* La experiencia se toma del arreglo INFO.experience. */}
             <div className="AboutmeContentContainertwo row">
                 <div className="AboutmeThirdarea col">
                     <div className="Aboutmeskillsleft">Experience</div>
@@ -105,6 +109,7 @@ function AboutmeContent() {
                 </div>
             </div>
 
+            {/* Los estudios se repiten desde INFO.education para no duplicar el HTML. */}
             <div className="AboutmeContentContainerThree row">
                 <div className="AboutmeThirdarea col">
                     <div className="Aboutmeskillsleft">Education</div>

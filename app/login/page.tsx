@@ -8,6 +8,7 @@ import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
 import "./login.css";
 
+// Esta pantalla permite iniciar sesión y redirige a la persona si ya tiene una.
 export default function LoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -16,6 +17,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
 
+  // Al entrar, revisamos una vez si el navegador ya tiene una sesión válida.
   useEffect(() => {
     let isMounted = true;
 
@@ -50,6 +52,7 @@ export default function LoginPage() {
     };
   }, [router]);
 
+  // Envía el correo y la contraseña; el servidor guarda la sesión en una cookie.
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setLoading(true);
@@ -66,6 +69,7 @@ export default function LoginPage() {
     }
   };
 
+  // Mientras se revisa la cookie, evitamos mostrar el formulario antes de tiempo.
   if (checkingSession) {
     return <main className="login-checking">Checking session...</main>;
   }

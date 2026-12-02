@@ -2,24 +2,15 @@ import React from "react";
 import '../Styles/ContactContent.css';
 import EmailForm from "./EmailForm";
 
-/**
- * ContactContent Component
- *
- * This component renders the main contact section of the application.
- * It includes:
- * - An email form for direct communication.
- * - A list of external links to social media and professional profiles.
- *
- * Styling is applied from `ContactContent.css`.
- */
+// Une el formulario para enviar un mensaje con los enlaces a redes sociales.
 function ContactContent() {
     return (
         <div className="ContactContent">
-            {/* Email form for users to send messages */}
+            {/* El formulario revisa y envía los datos escritos. */}
             <EmailForm />
             <br />
 
-            {/* Social media and professional profile links */}
+            {/* Estos enlaces abren los perfiles en otras páginas. */}
             <ul>
                 <li>
                     <a
@@ -53,7 +44,4 @@ function ContactContent() {
     );
 }
 
-/**
- * Exports the ContactContent component for use in other parts of the app.
- */
 export default ContactContent;

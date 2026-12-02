@@ -1,6 +1,7 @@
 import React from "react";
 import "../Styles/Footer.css";
 
+// Pie compartido con enlaces sociales y el aviso de derechos.
 function Footer() {
   return (
     <footer className="container-fluid seccionfooter">

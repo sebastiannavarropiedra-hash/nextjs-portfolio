@@ -1,31 +1,14 @@
-/**
- * TestSection Component
- * 
- * Tests the API connection by calling the /test endpoint.
- * Useful for debugging and verifying the backend is accessible.
- * 
- * State:
- * - testResult: Stores the response from the test API call
- * - loading: Boolean to track if request is in progress
- * 
- * Functions:
- * - handleTest: Makes the test API call and displays the result
- */
+// Este hook comprueba si el frontend puede comunicarse con el backend.
 
 import React, { useCallback, useState } from 'react';
 import { testApi } from '../../services/apiService';
 
-/**
- * Hook: useTestApi
- * Provides the logic for testing the backend /test endpoint.
- * - testResult: response or error object
- * - loading: boolean in-flight state
- * - handleTest: async function to invoke the API
- */
 export function useTestApi() {
+  // Guardamos la respuesta para que la pantalla pueda mostrar el estado.
   const [testResult, setTestResult] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  // Esta función consulta la API y siempre termina quitando el estado de carga.
   const handleTest = useCallback(async () => {
     setLoading(true);
     try {
@@ -45,11 +28,7 @@ export function useTestApi() {
   return { testResult, loading, handleTest };
 }
 
-/**
- * Default export kept as a minimal component that renders null.
- * This preserves existing imports that expect a component while
- * avoiding UI concerns — the logic should be consumed via useTestApi.
- */
+// La lógica se usa desde el dashboard; este componente vacío se conserva por compatibilidad.
 export default function TestSection() {
   return null;
 }

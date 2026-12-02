@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FullStackFolio
 
-## Getting Started
+A personal portfolio built with Next.js, React, and CSS. It includes pages for the home screen, biography, contact information, and a user-management dashboard connected to a separate Express API.
 
-First, run the development server:
+## Features
+
+- Responsive portfolio pages for Home, About, Projects, and Contact.
+- Contact form with basic input checks and backend email delivery.
+- User dashboard for viewing, searching, creating, updating, deactivating, reactivating, and deleting users.
+- Login screen backed by an HTTP-only session cookie.
+- A same-origin Next.js route that forwards API requests to the backend.
+- Shared page content, styles, and portfolio information under `app/`.
+
+## Requirements
+
+- Node.js and npm.
+- Access to the BackEndPortfolio API for login, email, and user-management features.
+
+The backend is a separate project. The frontend defaults to the deployed API at `https://backendportfolio-8r5l.onrender.com`.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3006](http://localhost:3006).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To use a different backend, create `.env.local` in the project root:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+BACKEND_URL=http://localhost:3003
+```
 
-## Learn More
+`BACKEND_URL` is the backend's base address; do not add `/api` to the end. Restart the Next.js server after changing this value.
 
-To learn more about Next.js, take a look at the following resources:
+## Available commands
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server on port 3006. |
+| `npm run build` | Create and type-check a production build. |
+| `npm run start` | Serve the production build. |
+| `npm run lint` | Run ESLint. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Main routes
 
-## Deploy on Vercel
+| Route | Page |
+| --- | --- |
+| `/` | Portfolio home page |
+| `/Aboutme` | Biography, experience, and education |
+| `/contact` | Contact form and social links |
+| `/login` | Sign-in form |
+| `/Projects` | Authenticated user-management dashboard |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project layout
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+app/
+  api/backend/[...path]/route.ts  Same-origin API forwarding to the backend
+  Components/                     Reusable page and dashboard components
+  Data/user.js                    Portfolio text and profile information
+  Pages/                          Page layouts assembled from components
+  Projects/page.tsx               Session check and dashboard route
+  services/apiService.js          Frontend functions for backend requests
+  Styles/                         Page and component styles
+  login/                          Login page and its styles
+```
+
+## Authentication and API requests
+
+The browser sends API calls to `/api/backend/...` on the same site as the frontend. The Next.js route forwards each request to `${BACKEND_URL}/api/...` and passes along the session cookie. This lets the browser keep the HTTP-only cookie under the frontend's domain instead of relying on a cross-site cookie from the backend.
+
+The Projects page checks the session before displaying the dashboard. This check is for page flow and user experience; it is not a security boundary by itself. The backend must continue checking authentication and permissions on protected API routes.
+
+## Deployment
+
+Deploy the frontend through Vercel. Set `BACKEND_URL` in the Vercel project's environment variables to the backend base URL, for example:
+
+```env
+BACKEND_URL=https://backendportfolio-8r5l.onrender.com
+```
+
+The backend must be running and its authentication, cookie, and allowed-origin settings must match the deployed frontend. Deploy the backend separately through its own hosting service.

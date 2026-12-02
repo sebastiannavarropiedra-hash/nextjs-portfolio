@@ -6,12 +6,14 @@ import { useRouter } from "next/navigation";
 import { getSession } from "../services/apiService";
 import Projects from "../Pages/Projects.jsx";
 
+// Comprueba la sesión antes de mostrar el panel de administración.
 export default function ProjectsPage() {
   const router = useRouter();
   const [authorized, setAuthorized] = useState(false);
   const [checkingSession, setCheckingSession] = useState(true);
   const [sessionError, setSessionError] = useState("");
 
+  // Si no hay sesión, volvemos al inicio de sesión; si la hay, abrimos el panel.
   useEffect(() => {
     let isMounted = true;
 
@@ -48,6 +50,7 @@ export default function ProjectsPage() {
     };
   }, [router]);
 
+  // Estos mensajes evitan mostrar el panel antes de saber si hay una sesión.
   if (checkingSession) {
     return <main className="login-checking">Checking session...</main>;
   }

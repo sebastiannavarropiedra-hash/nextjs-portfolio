@@ -1,3 +1,4 @@
+/* Estilos del formulario y de los enlaces que aparecen al contactar. */
 .ContactContent {
   display: flex;
   flex-direction: column;
@@ -8,7 +9,7 @@
   color: var(--title-color);
 }
 
-/* TITLE */
+/* Título principal de la página. */
 .ContactContent h1 {
   font-size: 4rem;
   color: var(--title-color);
@@ -17,7 +18,7 @@
   letter-spacing: -2px;
 }
 
-/* DESCRIPTION */
+/* Texto breve que explica cómo contactar. */
 .ContactContent p {
   max-width: 700px;
   font-size: 1.1rem;
@@ -26,7 +27,7 @@
   margin-bottom: 3rem;
 }
 
-/* EMAIL LINK */
+/* Enlace de correo y su efecto al pasar el cursor. */
 .ContactContent p a {
   color: #ff7a1a;
   text-decoration: none;
@@ -38,7 +39,7 @@
   color: white;
 }
 
-/* SOCIAL LIST */
+/* Lista de enlaces a redes sociales. */
 .ContactContent ul {
   display: flex;
   gap: 1.5rem;
@@ -46,7 +47,7 @@
   padding: 0;
 }
 
-/* SOCIAL BUTTONS */
+/* Apariencia de cada botón social. */
 .ContactContent ul li a {
   position: relative;
   display: flex;
@@ -64,7 +65,7 @@
   transition: all 0.3s ease;
 }
 
-/* HOVER EFFECT */
+/* Efecto que aparece al pasar el cursor por un botón. */
 .ContactContent ul li a:hover {
   transform: translateY(-5px);
   border-color: #ff7a1a;
@@ -136,7 +137,7 @@
   border: 1px solid rgba(255, 255, 255, 0.04);
 }
 
-/* Heading inside the form */
+/* Título que aparece dentro del formulario. */
 .EmailForm h2 {
   margin: 0 0 14px;
   font-size: 1.6rem;
@@ -145,20 +146,20 @@
   text-align: center;
 }
 
-/* Form group spacing */
+/* Espacio entre los campos del formulario. */
 .EmailForm .mb-3 {
   margin-bottom: 14px;
   text-align: left;
 }
 
-/* Labels */
+/* Texto que identifica cada campo. */
 .EmailForm .form-label {
   display: block;
   margin-bottom: 6px;
   font-size: 0.9rem;
 }
 
-/* Inputs and textarea */
+/* Apariencia de las cajas para escribir. */
 .EmailForm .form-control {
   width: 100%;
   padding: 10px 12px;
@@ -175,26 +176,26 @@
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* Textarea sizing */
+/* Tamaño inicial del campo para mensajes largos. */
 .EmailForm textarea.form-control {
   min-height: 120px;
   resize: vertical;
 }
 
-/* Focus state */
+/* Resalta el campo que se está usando. */
 .EmailForm .form-control:focus {
   outline: none;
   border-color: rgba(255, 122, 26, 0.95);
   box-shadow: 0 6px 20px rgba(255, 122, 26, 0.08);
 }
 
-/* Invalid state */
+/* Señala un campo que contiene un dato incorrecto. */
 .EmailForm .form-control.is-invalid {
   border-color: rgba(239, 68, 68, 0.95);
   box-shadow: 0 6px 18px rgba(239, 68, 68, 0.06);
 }
 
-/* Error text */
+/* Mensajes de error junto a los campos. */
 .EmailForm .text-danger {
   display: block;
   margin-top: 6px;
@@ -202,7 +203,7 @@
   color: #ffb4a2;
 }
 
-/* General error and success messages */
+/* Mensajes generales de éxito o error. */
 .EmailForm .text-success {
   margin-top: 12px;
   font-size: 0.95rem;
@@ -215,7 +216,7 @@
   color: #ffb4a2;
 }
 
-/* Button */
+/* Botón para enviar el formulario. */
 .EmailForm .btn {
   display: inline-flex;
   align-items: center;
@@ -242,13 +243,13 @@
   box-shadow: 0 10px 30px rgba(255, 122, 26, 0.18);
 }
 
-/* Small layout tweaks */
+/* Ajustes pequeños para alinear los campos. */
 .EmailForm .mb-3 input,
 .EmailForm .mb-3 textarea {
   margin-top: 2px;
 }
 
-/* Responsive */
+/* Ajusta el formulario en pantallas pequeñas. */
 @media (max-width: 600px) {
   .EmailForm {
     padding: 18px;

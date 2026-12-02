@@ -1,3 +1,4 @@
+/* Evita que el contenido de la aplicación se desborde hacia los lados. */
 .App {
     overflow-x: hidden;
 

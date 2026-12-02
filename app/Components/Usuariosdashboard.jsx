@@ -14,11 +14,10 @@ import { useDeleteFisicoSection } from "./CrudSections/DeleteFisicoSection";
 import { useReactivateUserSection } from "./CrudSections/ReactivateUserSection";
 import '../Styles/Usuariosdashboard.css';
 
-
+// Junta las herramientas y los datos usados para administrar usuarios.
 function UsuariosDashboard() {
-    /* test api hook */
+    // Estos hooks reúnen las llamadas al backend para cada acción.
     const { testResult, loading: loadingTest, handleTest } = useTestApi();
-    /* CRUD hooks */
     const { usuarios = [], setUsuarios, loading: loadingGetUsuarios, handleGetUsuarios, error: errorGetUsuarios, fetchData: fetchUsuarios } = useGetUsuariosSection();
     const { userId, setUserId, usuario = [], loading: loadingGetUsuarioById, error: errorGetUsuarioById, handleSearch } = useGetUsuarioByIdSection();
     const { loading: loadingPost, handleSubmit: handleSubmitPost } = usePostUsuariosSection();
@@ -27,20 +26,19 @@ function UsuariosDashboard() {
     const { userId: userIdDeleteFisico, setUserId: setUserIdDeleteFisico, handleDelete: handleDeleteFisico } = useDeleteFisicoSection();
     const { result: resultReactivate, error: errorReactivate, handleReactivate: handleReactivateUser } = useReactivateUserSection();
 
-
-    /* estado para manejar la vista actual */
+    // Guardamos qué pestaña y qué usuarios están seleccionados.
     const [activeTab, setActiveTab] = useState('active'); // 'active' | 'inactive'
     const [query, setQuery] = useState('');
 
-    /* estado default del formulario */
+    // Estos valores controlan la ventana para crear o editar un usuario.
     const [showForm, setShowForm] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
     const [formData, setFormData] = useState({ Nombre_Usuario: '', Credencial_Espacial: '', ID_Perfil: '' });
     const [editingId, setEditingId] = useState(null);
-    /* estado para manejar los usuarios seleccionados */
     const [selectedUsers, setSelectedUsers] = useState([]);
     const [isFormOpen, setIsFormOpen] = useState(false);
 
+    // Resumen y listas separadas para mostrar usuarios activos e inactivos.
     const total = (usuarios || []).length;
     const active = (usuarios || []).filter((u) => u.Estado).length;
     const inactive = total - active;
@@ -55,7 +53,7 @@ function UsuariosDashboard() {
     const inactiveUsers = usuarios
         .filter((usuario) => !usuario.Estado)
         .sort(sortByUserId);
-    /* estado para manejar la paginación */
+    // Mostramos un máximo de 50 filas por página para mantener la tabla manejable.
     const usersPerPage = 50;
     const [activePage, setActivePage] = useState(1);
     const [inactivePage, setInactivePage] = useState(1);
@@ -71,12 +69,13 @@ function UsuariosDashboard() {
         (currentInactivePage - 1) * usersPerPage,
         currentInactivePage * usersPerPage
     );
+    // Al crear, limpiamos el formulario para no reutilizar datos anteriores.
     const openCreateForm = () => {
         setSelectedUsers([]);
         setFormData({ Nombre_Usuario: "", Credencial_Espacial: "", ID_Perfil: "" });
         setIsFormOpen(true);
     };
-    /* OR */
+    // Para editar o borrar pedimos que primero se seleccione exactamente una fila.
     const handleUpdateClick = () => {
         if (selectedUsers.length !== 1) {
             alert("Please select exactly one user to update.");
@@ -92,7 +91,7 @@ function UsuariosDashboard() {
         }
     };
 
-    /* ↓ */
+    // Copiamos a la ventana los datos de la fila que se quiere editar.
     const openEditForm = (user) => {
         setSelectedUsers([user.ID_Usuario]);
         setFormData({
@@ -104,14 +103,13 @@ function UsuariosDashboard() {
         setIsFormOpen(true);
     };
 
-    /* ↓ */
-
+    // El atributo "name" de cada campo indica qué dato debe actualizarse.
     const handleFormChange = (e) => {
         const { name, value } = e.target;
         setFormData((p) => ({ ...p, [name]: value }));
     };
 
-    /* ↓ */
+    // Guardamos el nuevo usuario o aplicamos los cambios al usuario seleccionado.
     const handleFormSubmit = async (e) => {
         e.preventDefault();
         try {
@@ -137,6 +135,7 @@ function UsuariosDashboard() {
 
 
 
+    // Las acciones revisan la selección, llaman al hook y luego recargan la lista.
     const handleDeactivateClick = async () => {
         if (selectedUsers.length !== 1) {
             alert("Please select exactly one user to deactivate.");
@@ -221,31 +220,26 @@ function UsuariosDashboard() {
         }
     };
 
-    // useEffect(callback, dependencyArray) -> runs the callback after render, and again whenever a value in dependencyArray changes.
-    // () => { ... }                         -> arrow function passed as the effect callback (the code React will execute).
-    // fetchUsuarios()                       -> calls fetchUsuarios, expected to return a Promise (fetches the users list).
-    // .catch(() => { })                     -> if that Promise rejects, swallow the error silently (empty handler, no-op).
-    // []                                    -> dependency array is empty, so this effect runs only once, on mount (like componentDidMount).
-
+    // Al abrir el panel, pedimos los usuarios para llenar las tablas.
     useEffect(() => { fetchUsuarios().catch(() => { }); }, []);
 
     const handleRefreshUsuarios = () => {
         fetchUsuarios().catch(() => { });
     };
 
+    // Revisamos si el backend está disponible y repetimos la comprobación cada minuto.
     useEffect(() => {
-        // Check immediately when the component mounts
         handleTest();
 
-        // Then check every 1 minute
         const interval = setInterval(() => {
             handleTest();
         }, 60 * 1000);
 
-        // Clean up when the component unmounts
+        // Al salir de la página, detenemos el temporizador.
         return () => clearInterval(interval);
     }, [handleTest]);
 
+    // Después de buscar un usuario, lo mostramos en la lista del dashboard.
     useEffect(() => {
         if (usuario) {
             setUsuarios([usuario]);
@@ -255,6 +249,7 @@ function UsuariosDashboard() {
 
 
 
+    // Desde aquí se dibujan el estado del backend, el buscador y las tablas.
     return (
         <>
             <div className="usuarios-main">
@@ -318,7 +313,7 @@ function UsuariosDashboard() {
                     </div>
 
                     <div className="dashboard-content row m-0 ">
-                        {/* Modal for creating/editing user */}
+                        {/* La misma ventana sirve para crear un usuario o editar el seleccionado. */}
                         {isFormOpen && (
                             <div
                                 className="modal fade show d-block"
@@ -329,7 +324,7 @@ function UsuariosDashboard() {
                                 <div className="modal-dialog modal-dialog-centered">
                                     <div className="modal-content">
 
-                                        {/* Header */}
+                                        {/* El título cambia según la acción que se esté realizando. */}
                                         <div className="modal-header">
                                             <h5 className="modal-title">
                                                 {selectedUsers && selectedUsers.length > 0
@@ -345,7 +340,7 @@ function UsuariosDashboard() {
                                             ></button>
                                         </div>
 
-                                        {/* Body */}
+                                        {/* Los campos guardan el nombre, la credencial y el perfil. */}
                                         <div className="modal-body">
                                             <form onSubmit={handleFormSubmit}>
 
@@ -409,7 +404,7 @@ function UsuariosDashboard() {
                                                     />
                                                 </div>
 
-                                                {/* Footer */}
+                                                {/* Estos botones guardan los cambios o cierran la ventana. */}
                                                 <div className="modal-footer px-0 pb-0">
                                                     <button
                                                         type="button"
@@ -443,7 +438,7 @@ function UsuariosDashboard() {
 
 
 
-                        {/* Sidebar */}
+                        {/* El menú lateral reúne las acciones disponibles para la fila seleccionada. */}
                         <div className="dashboard-sidebar col-lg-2 col-md-2 p-0 collapse d-md-block " id="sidebarMenu">
                             <div className="d-flex flex-column   bg-dark h-100 " >
 
@@ -487,7 +482,7 @@ function UsuariosDashboard() {
                         </div>
 
 
-                        {/* Main content */}
+                        {/* Las pestañas separan las tablas de usuarios activos e inactivos. */}
 
                         <div className="dashboard-table col p-0 bg-dark">
                             <Tabs
@@ -524,7 +519,7 @@ function UsuariosDashboard() {
                                                     <tbody className="users-table-body">
                                                         {visibleActiveUsers.map((usuario) => (
                                                             <tr key={usuario.ID_Usuario}>
-                                                                {/* Select checkbox */}
+                                                                {/* La casilla permite elegir la fila para editar o cambiar su estado. */}
                                                                 <td>
                                                                     <input
                                                                         className="form-check-input"
@@ -600,7 +595,7 @@ function UsuariosDashboard() {
                                                     <tbody className="users-table-body">
                                                         {visibleInactiveUsers.map((usuario) => (
                                                             <tr key={usuario.ID_Usuario}>
-                                                                {/* Select checkbox */}
+                                                                {/* Esta casilla permite seleccionar la fila. */}
                                                                 <td>
                                                                     <input
                                                                         className="form-check-input"

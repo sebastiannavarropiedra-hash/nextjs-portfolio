@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { sendEmail } from '../services/apiService';
 
 
+// Formulario controlado: React guarda lo escrito y muestra el resultado del envío.
 function EmailForm() {
     const [formData, setFormData] = useState({
         name: '',
@@ -14,16 +15,7 @@ function EmailForm() {
     const [success, setSuccess] = useState(false);
     const [errors, setErrors] = useState({});
 
-    // Keeps track of name, email, and message in formData.
-
-    // Tracks UI states:
-
-    // loading → shows "Enviando..." while waiting.
-
-    // success → shows success message after sending.
-
-    // errors → stores validation or server errors.
-
+    // Guarda lo que escribe la persona y los mensajes que necesita ver el formulario.
     const handleNameChange = (e) => {
         setFormData(prev => ({ ...prev, name: e.target.value }));
         if (errors.name) setErrors(prev => ({ ...prev, name: '' }));
@@ -38,11 +30,7 @@ function EmailForm() {
         setFormData(prev => ({ ...prev, message: e.target.value }));
         if (errors.message) setErrors(prev => ({ ...prev, message: '' }));
     };
-
-
-    // Each input (name, email, message) has its own handler that updates state and clears related errors when the user types.
-
-
+    // Revisa los campos antes de hacer una llamada al servidor.
     const validate = () => {
         const newErrors = {};
 
@@ -67,20 +55,7 @@ function EmailForm() {
 
         return newErrors;
     };
-
-
-    // // Validation
-
-    // Checks that:
-
-    // Name is at least 2 characters and only letters.
-
-    // Email matches a regex pattern.
-
-    // Message is between 10 and 500 characters.
-
-    // Returns an errors object if validation fails.
-
+    // Si todo está correcto, enviamos el mensaje y mostramos el resultado.
     const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
@@ -100,11 +75,11 @@ function EmailForm() {
             console.log('sendEmail result:', result);
 
             if (!result.ok) {
-                // Si backend devolvió 200 pero con resultado_tipo error, lo manejamos abajo
+                // Una respuesta HTTP exitosa también puede incluir un error de la aplicación.
                 const detalle = result.body?.respuesta_detalle || `Error ${result.status}`;
                 setErrors({ general: detalle });
             } else {
-                // response.ok true: revisar body.resultado_tipo
+                // Confirmamos que el backend haya terminado de enviar el mensaje.
                 if (result.body?.resultado_tipo === 'exito') {
                     setSuccess(true);
                     setFormData({ name: '', email: '', message: '' });
@@ -121,22 +96,7 @@ function EmailForm() {
         }
     };
 
-    // // Form Submission
-
-    // Prevents default form behavior (e.preventDefault()).
-
-    // Runs validation before sending.
-
-    // Calls sendEmail(formData) asynchronously.
-
-    // Handles different outcomes:
-
-    // Success → clears form, shows success message.
-
-    // Backend error → shows error message from server response.
-
-    // Network/server error → shows fallback error message.
-
+    // El formulario muestra errores junto a cada campo y el resultado general abajo.
     return (
         <div className="EmailForm">
             <h2>Contáctame</h2>
@@ -189,19 +149,6 @@ function EmailForm() {
             </form>
         </div>
     );
-
-
-    //     // UI Rendering
-
-    // Displays form fields with Bootstrap styling.
-
-    // Shows inline error messages under each field.
-
-    // Shows general error messages if backend/network fails.
-
-    // Shows loading state on button.
-
-    // Shows success message when email is sent.
 }
 
 export default EmailForm;

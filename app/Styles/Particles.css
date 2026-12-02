@@ -1,15 +1,16 @@
+/* Controla la posición de las burbujas decorativas del fondo. */
 .particlesContainer {
     width: 100%;
     height: 100%;
-    /* full screen background */
+    /* El fondo ocupa toda la pantalla. */
     display: flex;
     overflow: hidden;
     position: absolute;
-    /* sits behind content */
+    /* El fondo se coloca detrás del contenido. */
     top: 0;
     left: 0;
     z-index: -1;
-    /* ensures it's behind everything */
+    /* Mantiene las partículas detrás de los demás elementos. */
     flex-direction: column;
     justify-content: center;
     padding: 3vh 0 4vh 0;

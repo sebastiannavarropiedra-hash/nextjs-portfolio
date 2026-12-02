@@ -6,22 +6,21 @@ import ProjectsContent from '../Components/ProjectsContent';
 import ParticlesBackground from '../Components/ParticlesBackground';
 
 
+// Arma la página que contiene el panel para administrar usuarios.
 function Projects() {
     return (
         <>
-            {/* Main container for the Projects page */}
             <div className='ProjectsContainer'>
                 <ParticlesBackground />
 
-                {/* Top navigation bar with the current page selected */}
+                {/* La barra marca Projects como la sección actual. */}
                 <Navbar active="Projects" />
 
-                {/* Central content area for project cards, descriptions, etc. */}
+                {/* El panel concentra las herramientas para trabajar con usuarios. */}
                 <div className="ProjectsContent">
                     <ProjectsContent />
                 </div>
 
-                {/* Footer shown at the bottom of the page */}
                 <Footer />
 
             </div>

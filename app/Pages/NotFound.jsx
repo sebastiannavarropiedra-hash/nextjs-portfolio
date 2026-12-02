@@ -5,6 +5,7 @@ import NotFoundContent from '../Components/NotFoundContent';
 import '../Styles/NotFound.css';
 import ParticlesBackground from '../Components/ParticlesBackground';
 
+// Esta composición se usa para explicar que la dirección no se encontró.
 function NotFound() {
     return (
         <>

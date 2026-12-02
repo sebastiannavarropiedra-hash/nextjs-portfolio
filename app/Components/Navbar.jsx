@@ -4,13 +4,16 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import "../Styles/Navbar.css";
 
+// Barra compartida; la página actual se marca con la propiedad "active".
 export default function Navbar({ active }) {
   const [darkMode, setDarkMode] = useState(null);
 
+  // La preferencia se lee cuando ya estamos en el navegador.
   useEffect(() => {
     setDarkMode(localStorage.getItem("theme") === "dark");
   }, []);
 
+  // Aplica el tema elegido y lo recuerda para la próxima visita.
   useEffect(() => {
     if (darkMode === null) return;
 
@@ -18,6 +21,7 @@ export default function Navbar({ active }) {
     localStorage.setItem("theme", darkMode ? "dark" : "light");
   }, [darkMode]);
 
+  // Los enlaces llevan a cada sección del portafolio.
   return (
     <div className="nav-container">
       <nav className="navbar">

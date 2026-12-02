@@ -1,25 +1,10 @@
-/**
- * PostUsuariosSection Component
- * 
- * Form to create a new user in the database.
- * Accepts: Nombre_Usuario, Credencial_Espacial, ID_Perfil
- * Clears form after successful creation.
- * Displays API response (success or error).
- * 
- * State:
- * - formData: Object containing user input (Nombre, Credencial, Perfil)
- * - loading: Boolean tracking form submission status
- * - result: Response from the API after submission
- * 
- * Functions:
- * - handleChange: Updates formData when user types in inputs
- * - handleSubmit: Validates and sends user data to backend
- */
+// Este hook prepara los datos y envía al backend la solicitud para crear un usuario.
 
 import React, { useState } from 'react';
 import { crearUsuario } from '../../services/apiService';
 
 export function usePostUsuariosSection() {
+  // Los valores empiezan vacíos y se actualizan mientras se completa el formulario.
   const [formData, setFormData] = useState({
     Nombre_Usuario: '',
     Credencial_Espacial: '',
@@ -28,6 +13,7 @@ export function usePostUsuariosSection() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
 
+  // Guarda en el estado el valor del campo que acaba de cambiar.
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -36,6 +22,7 @@ export function usePostUsuariosSection() {
     }));
   };
 
+  // Envía el formulario y lo limpia cuando el backend confirma la creación.
   const handleSubmit = async (eventOrData) => {
     const isFormEvent = typeof eventOrData?.preventDefault === 'function';
     if (isFormEvent) eventOrData.preventDefault();
@@ -59,6 +46,7 @@ export function usePostUsuariosSection() {
     }
   };
 
+  // Compartimos estado y funciones para que el dashboard controle la ventana.
   return {
     loading,
     result,
@@ -68,43 +56,5 @@ export function usePostUsuariosSection() {
     handleSubmit
   };
 }
-/* (
-    <section className="crud-section">
-      <h2 className="section-title">-POST /usuarios-</h2>
-      <p className="route-description">Create a new user(users will be generated an user ID automatically)</p>
-      <form onSubmit={handleSubmit} className="crud-form">
-        <input
-          type="text"
-          name="Nombre_Usuario"
-          placeholder="Nombre Usuario"
-          value={formData.Nombre_Usuario}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="text"
-          name="Credencial_Espacial"
-          placeholder="Credencial Espacial(Job title)"
-          value={formData.Credencial_Espacial}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="number"
-          name="ID_Perfil"
-          placeholder="ID Perfil(1 to 3)"
-          value={formData.ID_Perfil}
-          onChange={handleChange}
-          required
-        />
-        <button type="submit" disabled={loading} className="crud-btn">
-          {loading ? "Creating..." : "Create User"}
-        </button>
-      </form>
-      
-      {result && (
-        <pre className="result-box">{JSON.stringify(result, null, 2)}</pre>
-      )}
-    </section>
-  ) */
+// El formulario visible está en el dashboard, que reutiliza este hook.
 export default function PostUsuariosSection() { return null; };

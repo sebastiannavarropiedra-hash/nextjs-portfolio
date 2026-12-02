@@ -1,31 +1,20 @@
-/**
- * GetUsuariosSection Component
- * 
- * Displays all users from the database in a table format.
- * Automatically fetches data when component mounts.
- * Provides a refresh button to reload user data.
- * 
- * State:
- * - usuarios: Array of all users fetched from the database
- * - loading: Boolean indicating if data is being fetched
- * - error: Error message if fetch fails
- * 
- * Lifecycle:
- * - useEffect on mount: Automatically fetches all users
- */
+// Aquí se guarda la lógica para traer la lista de usuarios y volver a cargarla.
 
 import React, { useState, useEffect } from 'react';
 import { getUsuarios } from '../../services/apiService';
 
 export function useGetUsuariosSection() {
+  // Datos y avisos que la pantalla usa mientras espera la respuesta.
   const [usuarios, setUsuarios] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // La primera vez que aparece el panel, pedimos la lista automáticamente.
   useEffect(() => {
     fetchData();
   }, []);
 
+  // También se puede llamar esta función desde el botón "Refresh Users".
   const fetchData = async () => {
     setLoading(true);
     try {
@@ -43,47 +32,11 @@ export function useGetUsuariosSection() {
     }
   };
 
-  return { usuarios, loading, error, fetchData,setUsuarios };
+  // Compartimos los datos y sus controles con el dashboard.
+  return { usuarios, loading, error, fetchData, setUsuarios };
 }
-/* <section className="crud-section">
-  <h2 className="section-title">-GET /usuarios-</h2>
-  <p className="route-description">Retrieve all active users</p>
-  <button onClick={fetchData} disabled={loading} className="crud-btn">
-    {loading ? "Loading..." : "Refresh Users"}
-  </button>
-  
-  {error && <p className="error-message">{error}</p>}
-  
-  {usuarios.length > 0 && (
-    <div className="table-container">
-      <table className="users-table">
-        <thead>
-          <tr>
-            <th>ID usuario</th>
-            <th>Nombre</th>
-            <th>ID Perfil</th>
-            <th>Credencial</th>
-            <th>Estado</th>
-          </tr>
-        </thead>
-        <tbody className="users-table-body">
-          {usuarios.map((usuario) => (
-            <tr key={usuario.ID_Usuario}>
-              <td>{usuario.ID_Usuario}</td>
-              <td>{usuario.Nombre_Usuario}</td>
-              <td>{usuario.ID_Perfil}</td>
-              <td>{usuario.Credencial_Espacial}</td>
-              <td>{usuario.Estado ? "Activo" : "Inactivo"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )}
-</section> */
 
-
-
+// El dashboard contiene la tabla; aquí exportamos el hook que la alimenta.
 export default function GetUsuariosSection() {
   return null;
 }

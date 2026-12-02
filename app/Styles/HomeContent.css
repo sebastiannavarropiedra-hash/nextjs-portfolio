@@ -1,3 +1,4 @@
+/* Organiza el texto y la decoración visual de la portada. */
 .homepage-container {
 
   padding: 2rem;
@@ -82,7 +83,7 @@
 
 
 
-/* 1. El marco circular */
+/* Marco circular que contiene la imagen y las partículas. */
 .homepage-image-wrapper {
   position: relative;
   width: 400px;
@@ -108,7 +109,7 @@
   .homepage-first-area-left-side {
     display: flex;
     flex-direction: column;
-    /* Changed: set direction to column */
+    /* En pantallas medianas, el contenido se organiza en una columna. */
     align-items: flex-start;
     width: 100%;
     order: 2;
@@ -142,7 +143,7 @@
 
 
 
-/* 2. Las partículas */
+/* Posición y animación de las partículas decorativas. */
 
 .glow {
   position: absolute;
@@ -309,70 +310,70 @@
 
 
 .rotate .angle:nth-child(1) {
-  /* change the angle every 2 seconds */
+  /* Cambia el ángulo de la partícula con el paso del tiempo. */
   -webkit-animation: angle 10s steps(5) 0s infinite;
 }
 
 .rotate .angle:nth-child(1) .size {
-  /* change the size of the particle every 2 seconds */
+  /* Cambia el tamaño de la partícula con el paso del tiempo. */
   -webkit-animation: size 10s steps(5) 0s infinite;
 }
 
 .rotate .angle:nth-child(1) .particle {
-  /* animate the glow and change the color every 2 seconds */
+  /* Anima el brillo y el color de la partícula. */
   -webkit-animation: particle 6s linear infinite alternate;
 }
 
 .rotate .angle:nth-child(1) .position {
-  /* animate the fly out of the particle and its fade out at the end */
+  /* Mueve la partícula y la desvanece al final. */
   -webkit-animation: position 2s linear 0s infinite;
 }
 
 
 
 .rotate .angle:nth-child(2) {
-  /* change the angle every 2 seconds */
+  /* Cambia el ángulo de la partícula con el paso del tiempo. */
   -webkit-animation: angle 4.95s steps(3) -1.65s infinite alternate;
 }
 
 .rotate .angle:nth-child(2) .size {
-  /* change the size of the particle every 2 seconds */
+  /* Cambia el tamaño de la partícula con el paso del tiempo. */
   -webkit-animation: size 4.95s steps(3) -1.65s infinite alternate;
 }
 
 .rotate .angle:nth-child(2) .particle {
-  /* animate the glow and change the color every 2 seconds */
+  /* Anima el brillo y el color de la partícula. */
   -webkit-animation: particle 4.95s linear -3.3s infinite alternate;
 }
 
 .rotate .angle:nth-child(2) .position {
-  /* animate the fly out of the particle and its fade out at the end */
+  /* Mueve la partícula y la desvanece al final. */
   -webkit-animation: position 1.65s linear -1.65s infinite;
 }
 
 
 .rotate .angle:nth-child(3) {
-  /* change the angle every 2 seconds */
+  /* Cambia el ángulo de la partícula con el paso del tiempo. */
   -webkit-animation: angle 13.76s steps(8) -6.88s infinite;
 }
 
 .rotate .angle:nth-child(3) .size {
-  /* change the size of the particle every 2 seconds */
+  /* Cambia el tamaño de la partícula con el paso del tiempo. */
   -webkit-animation: size 6.88s steps(4) -5.16s infinite alternate;
 }
 
 .rotate .angle:nth-child(3) .particle {
-  /* animate the glow and change the color every 2 seconds */
+  /* Anima el brillo y el color de la partícula. */
   -webkit-animation: particle 5.16s linear -1.72 infinite alternate;
 }
 
 .rotate .angle:nth-child(3) .position {
-  /* animate the fly out of the particle and its fade out at the end */
+  /* Mueve la partícula y la desvanece al final. */
   -webkit-animation: position 1.72s linear 0s infinite;
 }
 
 .rotate .angle:nth-child(5) .position {
-  /* animate the fly out of the particle and its fade out at the end */
+  /* Mueve la partícula y la desvanece al final. */
   -webkit-animation: position 2.45s linear 1s infinite;
 }
 
