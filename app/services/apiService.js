@@ -151,6 +151,11 @@ export const login = async (email, password) => {
 
 export const getSession = async () => {
   const response = await apiFetch(`${API_BASE_URL}/auth/session`);
+
+  if (response.status === 401) {
+    return { authenticated: false, user: null };
+  }
+
   return readResponse(response);
 };
 

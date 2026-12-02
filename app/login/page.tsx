@@ -17,14 +17,37 @@ export default function LoginPage() {
   const [checkingSession, setCheckingSession] = useState(true);
 
   useEffect(() => {
-    getSession()
-      .then(() => {
-        router.replace("/Projects");
-        router.refresh();
-      })
-      .catch(() => {
-        setCheckingSession(false);
-      });
+    let isMounted = true;
+
+    const checkSession = async () => {
+      try {
+        const session = await getSession();
+        const { authenticated, user } = session ?? {};
+
+        if (isMounted && authenticated && user) {
+          router.replace("/Projects");
+          router.refresh();
+        }
+      } catch (sessionError) {
+        if (isMounted) {
+          setError(
+            sessionError instanceof Error
+              ? `Unable to check your session: ${sessionError.message}`
+              : "Unable to check your session."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setCheckingSession(false);
+        }
+      }
+    };
+
+    void checkSession();
+
+    return () => {
+      isMounted = false;
+    };
   }, [router]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
