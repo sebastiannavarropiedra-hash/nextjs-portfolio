@@ -12,7 +12,7 @@
  * - Reusable across all components
  */
 
-const API_BASE_URL = "https://backendportfolio-8r5l.onrender.com/api";
+const API_BASE_URL = "/api/backend";
 
 const apiFetch = (url, options = {}) => fetch(url, {
   ...options,
