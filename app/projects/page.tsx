@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getSession } from "../services/apiService";
+import { createLoginHref } from "../services/authNavigation.cjs";
 import Projects from "../Pages/Projects.jsx";
 
 // Comprueba la sesión antes de mostrar el panel de administración.
@@ -26,7 +27,7 @@ export default function ProjectsPage() {
         if (session?.authenticated && session.user) {
           setAuthorized(true);
         } else {
-          router.replace("/login");
+          router.replace(createLoginHref("/Projects"));
         }
       } catch (error) {
         if (isMounted) {

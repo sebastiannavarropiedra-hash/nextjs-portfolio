@@ -39,7 +39,6 @@ function Footer() {
         </div>
 
         <hr className="linea-footer" />
-        <p>© 2026 Todos los derechos reservados</p>
       </div>
     </footer>
   );
