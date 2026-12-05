@@ -29,6 +29,7 @@ function UsuariosDashboard() {
     // Guardamos qué pestaña y qué usuarios están seleccionados.
     const [activeTab, setActiveTab] = useState('active'); // 'active' | 'inactive'
     const [query, setQuery] = useState('');
+    const [sidebarOpen, setSidebarOpen] = useState(false);
 
     // Estos valores controlan la ventana para crear o editar un usuario.
     const [showForm, setShowForm] = useState(false);
@@ -298,13 +299,12 @@ function UsuariosDashboard() {
 
 
                             <button
-                                className="navbar-toggler d-md-none collapsed"
+                                className={`navbar-toggler d-md-none${sidebarOpen ? "" : " collapsed"}`}
                                 type="button"
-                                data-bs-toggle="collapse"
-                                data-bs-target="#sidebarMenu"
                                 aria-controls="sidebarMenu"
-                                aria-expanded="false"
+                                aria-expanded={sidebarOpen}
                                 aria-label="Toggle navigation"
+                                onClick={() => setSidebarOpen((open) => !open)}
                             >
                                 <span className="navbar-toggler-icon"></span>
                             </button>
@@ -439,37 +439,37 @@ function UsuariosDashboard() {
 
 
                         {/* El menú lateral reúne las acciones disponibles para la fila seleccionada. */}
-                        <div className="dashboard-sidebar col-lg-2 col-md-2 p-0 collapse d-md-block " id="sidebarMenu">
+                        <div className={`dashboard-sidebar col-lg-2 col-md-2 p-0 collapse d-md-block${sidebarOpen ? " show" : ""}`} id="sidebarMenu">
                             <div className="d-flex flex-column   bg-dark h-100 " >
 
 
                                 <ul className="nav nav-pills flex-column align-items-center  ">
                                     <li>
-                                        <button className="nav-link text-white" onClick={openCreateForm}>
+                                        <button className="nav-link text-white" onClick={() => { openCreateForm(); setSidebarOpen(false); }}>
                                             Create <i className="fa-solid fa-plus"></i>
                                         </button>
                                     </li>
 
                                     <li>
-                                        <button className="nav-link text-white" onClick={handleUpdateClick}>
+                                        <button className="nav-link text-white" onClick={() => { handleUpdateClick(); setSidebarOpen(false); }}>
                                             Update <i className="fa-solid fa-pen"></i>
                                         </button>
                                     </li>
 
                                     <li>
-                                        <button className="nav-link text-white" onClick={handleDeactivateClick}>
+                                        <button className="nav-link text-white" onClick={() => { handleDeactivateClick(); setSidebarOpen(false); }}>
                                             Deactivate <i className="fa-solid fa-ban"></i>
                                         </button>
                                     </li>
 
                                     <li>
-                                        <button className="nav-link text-white" onClick={handleReactivateClick}>
+                                        <button className="nav-link text-white" onClick={() => { handleReactivateClick(); setSidebarOpen(false); }}>
                                             Reactivate <i className="fa-solid fa-rotate-right"></i>
                                         </button>
                                     </li>
 
                                     <li>
-                                        <button className="nav-link text-white" onClick={handleDeleteClick}>
+                                        <button className="nav-link text-white" onClick={() => { handleDeleteClick(); setSidebarOpen(false); }}>
                                             Delete <i className="fa-solid fa-trash"></i>
                                         </button>
                                     </li>
