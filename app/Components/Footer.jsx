@@ -39,6 +39,7 @@ function Footer() {
         </div>
 
         <hr className="linea-footer" />
+        <br />
       </div>
     </footer>
   );
