@@ -1,7 +1,7 @@
 import React from "react";
 import INFO from "../Data/user";
 import "../Styles/HomeContent.css";
-import ParticlesBackground from "./ParticlesBackground";
+import HomepageParticleDecoration from "./HomepageParticleDecoration";
 
 // Toma el texto de user.js y lo presenta en la portada.
 function HomeContent() {
@@ -24,26 +24,7 @@ function HomeContent() {
                     </div>
 
                     <div className="homepage-first-area-right-side ">
-                        <div className="homepage-image-container">
-                            <div className="homepage-image-wrapper">
-                                <div className="glow"></div>
-                                <div className="particles">
-                                    <div className="rotate">
-                                        {Array.from({ length: 12 }).map((_, i) => (
-                                            <div className="angle" key={i}>
-                                                <div className="size">
-                                                    <div className="position">
-                                                        <div className="pulse">
-                                                            <div className="particle"></div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <HomepageParticleDecoration />
                     </div>
                 </div>
             </div>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -9,6 +9,10 @@ import 'animate.css';
 export const metadata: Metadata = {
   title: "NextJs App",
   description: "My NextJS Portfolio",
+};
+
+export const viewport: Viewport = {
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -33,6 +37,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           src="https://kit.fontawesome.com/85576dcff4.js"
           strategy="afterInteractive"
         />
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`const theme = localStorage.getItem("theme");
+const colorScheme = document.querySelector('meta[name="color-scheme"]');
+if (colorScheme && (theme === "light" || theme === "dark")) {
+  colorScheme.content = theme;
+}
+document.documentElement.classList.toggle(
+  "dark-mode",
+  theme === "dark" || (!theme && window.matchMedia("(prefers-color-scheme: dark)").matches)
+);`}
+        </Script>
       </body>
     </html>
   );

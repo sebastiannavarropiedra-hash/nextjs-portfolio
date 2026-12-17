@@ -40,6 +40,14 @@
   }
 }
 
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
 .Main {
   font-family: 'Roboto', sans-serif;
   background-color: transparent;
@@ -69,7 +77,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
     --text: #9ca3af;
     --text-h: #f3f4f6;
     --bg: #16171d;
@@ -83,9 +91,13 @@
       rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
 
-  #social .button-icon {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) #social .button-icon {
     filter: invert(1) brightness(2);
   }
+}
+
+.dark-mode #social .button-icon {
+  filter: invert(1) brightness(2);
 }
 
 

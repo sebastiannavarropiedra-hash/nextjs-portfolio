@@ -1,34 +1,82 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { getSession, logout } from "../services/apiService";
 import { runNavbarAuthAction } from "../services/authNavigation.cjs";
 import "../Styles/Navbar.css";
 
+const readThemePreference = () => {
+  const preference = window.localStorage.getItem("theme");
+  return preference === "light" || preference === "dark" ? preference : "system";
+};
+
+const subscribeThemePreference = (callback) => {
+  const handleStorage = (event) => {
+    if (event.key === "theme" || event.key === null) callback();
+  };
+
+  window.addEventListener("storage", handleStorage);
+  window.addEventListener("theme-change", callback);
+
+  return () => {
+    window.removeEventListener("storage", handleStorage);
+    window.removeEventListener("theme-change", callback);
+  };
+};
+
+const subscribeSystemPreference = (callback) => {
+  const colorPreference = window.matchMedia("(prefers-color-scheme: dark)");
+  colorPreference.addEventListener("change", callback);
+  return () => colorPreference.removeEventListener("change", callback);
+};
+
+const readSystemDarkMode = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+const readServerThemePreference = () => "loading";
+
 // Barra compartida; la página actual se marca con la propiedad "active".
 export default function Navbar({ active }) {
-  const [darkMode, setDarkMode] = useState(null);
+  const themePreference = useSyncExternalStore(
+    subscribeThemePreference,
+    readThemePreference,
+    readServerThemePreference
+  );
+  const systemDarkMode = useSyncExternalStore(
+    subscribeSystemPreference,
+    readSystemDarkMode,
+    () => false
+  );
   const [authenticated, setAuthenticated] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState("");
   const pathname = usePathname();
   const router = useRouter();
+  const themeReady = themePreference !== "loading";
+  const darkMode = themePreference === "dark" || (themePreference === "system" && systemDarkMode);
 
-  // La preferencia se lee cuando ya estamos en el navegador.
   useEffect(() => {
-    setDarkMode(localStorage.getItem("theme") === "dark");
-  }, []);
+    if (!themeReady) return;
 
-  // Aplica el tema elegido y lo recuerda para la próxima visita.
-  useEffect(() => {
-    if (darkMode === null) return;
-
+    const colorScheme = document.querySelector('meta[name="color-scheme"]');
+    colorScheme?.setAttribute("content", themePreference === "system" ? "light dark" : themePreference);
     document.documentElement.classList.toggle("dark-mode", darkMode);
-    localStorage.setItem("theme", darkMode ? "dark" : "light");
-  }, [darkMode]);
+  }, [darkMode, themePreference, themeReady]);
+
+  const handleThemeToggle = () => {
+    const nextTheme = darkMode ? "light" : "dark";
+    const systemTheme = systemDarkMode ? "dark" : "light";
+    const nextPreference = nextTheme === systemTheme ? "system" : nextTheme;
+
+    if (nextPreference === "system") {
+      localStorage.removeItem("theme");
+    } else {
+      localStorage.setItem("theme", nextPreference);
+    }
+    window.dispatchEvent(new Event("theme-change"));
+  };
 
   useEffect(() => {
     let isMounted = true;
@@ -96,7 +144,13 @@ export default function Navbar({ active }) {
               <Link href="/contact"><i className="fa-solid fa-envelope" aria-hidden="true"></i>Contact</Link>
             </li>
             <li className="theme-toggle">
-              <button type="button" className="btn" onClick={() => setDarkMode((enabled) => !enabled)}>
+              <button
+                type="button"
+                className="btn"
+                onClick={handleThemeToggle}
+                aria-label={themePreference === "system" || !themeReady ? `Switch to ${darkMode ? "light" : "dark"} theme` : "Use system theme"}
+                title={themePreference === "system" || !themeReady ? `Switch to ${darkMode ? "light" : "dark"} theme` : "Use system theme"}
+              >
                 {darkMode ? <i className="fa-solid fa-sun" aria-hidden="true"></i> : <i className="fa-solid fa-moon" aria-hidden="true"></i>}
               </button>
             </li>
