@@ -22,6 +22,9 @@
   --experience-left-h3-color: #000000;
   --bs-link-color-rgb: #000000;
   --bs-nav-link-color: #ff5e00;
+  --portfolio-accent: #ff6b35;
+  --portfolio-accent-strong: #9a3412;
+  --portfolio-accent-soft: rgba(255, 107, 53, 0.1);
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
@@ -74,6 +77,9 @@
   --subtitle-color: #ffffff;
   /* subtítulo blanco en dark mode */
   --bs-link-color-rgb: #ffffff;
+  --portfolio-accent: #ff9a5c;
+  --portfolio-accent-strong: #ffb27b;
+  --portfolio-accent-soft: rgba(255, 154, 92, 0.14);
 }
 
 @media (prefers-color-scheme: dark) {

@@ -1,39 +1,45 @@
-/* Apariencia del título y de las secciones del panel de administración. */
 .projects-content.dashboard-container {
-    padding: 2rem;
+    max-width: 76rem;
     min-height: 50vh;
+    margin-inline: auto;
+    padding: clamp(1rem, 4vw, 2rem);
+    color: var(--text);
 }
 
 .projects-content > .dashboard-title {
-    font-size: 2rem;
-    color: var(--title-color);
-    margin-bottom: 2rem;
+    margin: 0 0 2rem;
+    color: var(--text-h);
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
 }
 
 .projects-content > .crud-sections-container {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.25rem;
 }
 
 .projects-content > .crud-sections-container .crud-section {
-    background: #1a1a1a;
-    border: 1px solid #2a2a2a;
-    border-radius: 12px;
-    padding: 2rem;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--bg);
     scroll-margin-top: 100px;
 }
 
 .projects-content > .crud-sections-container .section-title {
-    font-size: 1.5rem;
     margin-bottom: 0.5rem;
-    color: #fff;
+    color: var(--text-h);
+    font-size: 1.35rem;
+    font-weight: 700;
 }
 
 .projects-content > .crud-sections-container .route-description {
-    font-size: 0.95rem;
-    color: #999;
     margin-bottom: 1rem;
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.65;
 }
 
 .projects-content > .crud-sections-container .crud-form {
@@ -44,101 +50,90 @@
 }
 
 .projects-content > .crud-sections-container .crud-form input {
-    padding: 0.75rem;
-    border: 1px solid #2a2a2a;
-    border-radius: 6px;
-    background: #111;
-    color: white;
-    font-size: 1rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--bg);
+    color: var(--text-h);
+    font: inherit;
 }
 
 .projects-content > .crud-sections-container .crud-form input::placeholder {
-    color: #666;
+    color: var(--text);
+    opacity: 0.8;
 }
 
-.projects-content > .crud-sections-container .crud-form input:focus {
-    outline: none;
-    border-color: #0ea5e9;
-    background: #0a0a0a;
+.projects-content > .crud-sections-container .crud-form input:focus-visible {
+    border-color: var(--portfolio-accent-strong);
+    outline: 3px solid var(--portfolio-accent-soft);
+    outline-offset: 1px;
 }
 
 .projects-content > .crud-sections-container .crud-btn {
-    background: #0ea5e9;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-size: 1rem;
+    margin: 0.25rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    background: var(--portfolio-accent-strong);
+    color: var(--bg);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 650;
     cursor: pointer;
-    transition: all 0.3s ease;
-    margin: 0.5em;
+    transition: box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 .projects-content > .crud-sections-container .crud-btn:hover:not(:disabled) {
-    transform: translateY(-5px);
-    border-color: #ff7a1a;
-    box-shadow: 0 10px 30px rgba(255, 122, 26, 0.2);
-    color: #ff7a1a;
-    background: #1a1a1a;
+    box-shadow: 0 0 0 3px var(--portfolio-accent-soft);
+}
+
+.projects-content > .crud-sections-container .crud-btn:focus-visible {
+    outline: 3px solid var(--portfolio-accent);
+    outline-offset: 2px;
 }
 
 .projects-content > .crud-sections-container .crud-btn:disabled {
     background: #64748b;
     cursor: not-allowed;
-    opacity: 0.6;
+    opacity: 0.65;
 }
 
 .projects-content > .crud-sections-container .crud-btn.delete-btn {
-    background: #dc2626;
-}
-
-.projects-content > .crud-sections-container .crud-btn.delete-btn:hover:not(:disabled) {
-    transform: translateY(-5px);
-    border-color: #ff7a1a;
-    box-shadow: 0 10px 30px rgba(255, 122, 26, 0.2);
-    color: #ff7a1a;
-    background: #1a1a1a;
+    background: #b42318;
+    color: #fff;
 }
 
 .projects-content > .crud-sections-container .crud-btn.delete-btn.danger {
-    background: #991b1b;
-}
-
-.projects-content > .crud-sections-container .crud-btn.delete-btn.danger:hover:not(:disabled) {
-    transform: translateY(-5px);
-    border-color: #ff7a1a;
-    box-shadow: 0 10px 30px rgba(255, 122, 26, 0.2);
-    color: #ff7a1a;
-    background: #1a1a1a;
+    background: #7f1d1d;
+    color: #fff;
 }
 
 .projects-content > .crud-sections-container .crud-btn.reactivate-btn {
-    background: #10b981;
-}
-
-.projects-content > .crud-sections-container .crud-btn.reactivate-btn:hover:not(:disabled) {
-    transform: translateY(-5px);
-    border-color: #ff7a1a;
-    box-shadow: 0 10px 30px rgba(255, 122, 26, 0.2);
-    color: #ff7a1a;
-    background: #1a1a1a;
+    background: #047857;
+    color: #fff;
 }
 
 .projects-content > .crud-sections-container .result-box {
-    background: #0a0a0a;
-    border: 1px solid #2a2a2a;
-    border-radius: 6px;
-    padding: 1rem;
-    overflow-x: auto;
-    color: #10b981;
-    font-size: 0.85rem;
     max-height: 300px;
-    overflow-y: auto;
+    padding: 1rem;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--code-bg);
+    color: var(--text-h);
+    font-size: 0.85rem;
+    line-height: 1.6;
 }
 
 .projects-content > .crud-sections-container .error-message {
-    color: #f87171;
-    background: #7f1d1d;
-    padding: 0.75rem;
-    border-radius: 6px;
     margin-bottom: 1rem;
+    padding: 0.75rem;
+    border: 1px solid rgba(180, 35, 24, 0.3);
+    border-radius: 0.5rem;
+    background: rgba(180, 35, 24, 0.08);
+    color: #b42318;
+}
+
+.dark-mode .projects-content > .crud-sections-container .error-message {
+    color: #fca5a5;
 }

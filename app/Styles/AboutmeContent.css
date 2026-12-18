@@ -1,363 +1,320 @@
-/* Distribución y apariencia del texto, la foto, la experiencia y los estudios. */
-.AboutmeContentContainerone {
-    display: flex;
-    justify-content: space-between;
+.profile-content {
+    width: min(100% - 2rem, 66rem);
+    margin-inline: auto;
+    padding: clamp(5rem, 10vw, 8rem) 0 4rem;
+    color: var(--text);
+    text-align: left;
+    position: relative;
+    z-index: 1;
+}
+
+.profile-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 0.7fr);
     align-items: center;
-    margin-bottom: 2rem;
-    overflow-x: hidden;
-    padding: 1rem;
-    margin: 2rem;
+    gap: clamp(2rem, 7vw, 6rem);
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+    border-bottom: 1px solid var(--border);
 }
 
-.Aboutmefirstarea {
-    flex: 1;
-    margin: 2rem;
-}
-
-.AboutmeSecondarea {
-    flex: 1;
-}
-
-.AboutmeTitle {
-    font-size: 3rem;
-    margin: 1rem;
-    color: var(--title-color);
-    background: linear-gradient(135deg, #ff6b35 0%, #f7931e 25%, #ffb627 50%, #ff8c42 75%, #ff6b35 100%);
-    background-size: 300% 300%;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+.profile-eyebrow {
+    margin: 0 0 0.65rem;
+    color: var(--portfolio-accent-strong);
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: -1.5px;
-    animation: gradientFlowAbout 6s ease infinite;
+    letter-spacing: 0.12em;
+    line-height: 1.5;
+    text-transform: uppercase;
 }
 
-.AboutmeDescription {
-    font-size: 0.9rem;
-    text-align: justify;
-    color: var(--title-color);
+.profile-intro-copy h1 {
+    margin: 0 0 1.25rem;
+    color: var(--text-h);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 750;
+    letter-spacing: -0.055em;
+    line-height: 1.05;
+}
+
+.profile-summary {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--text);
+    font-size: clamp(1rem, 1.4vw, 1.1rem);
     line-height: 1.8;
-    background: linear-gradient(135deg, rgba(255, 107, 53, 0.08), rgba(255, 184, 39, 0.08));
-    padding: 1.5rem;
-    border-radius: 12px;
-    border-left: 5px solid #ff6b35;
-    transition: all 0.3s ease;
 }
 
-.AboutmeImageContainer {
-    display: flex;
-    justify-content: center;
+.profile-location {
+    display: inline-flex;
     align-items: center;
-    margin: 2rem;
+    gap: 0.5rem;
+    margin: 1.25rem 0 0;
+    color: var(--portfolio-accent-strong);
+    font-size: 0.92rem;
+    font-weight: 650;
 }
 
-.AboutmeImageWrapper {
-    width: 22em;
-    height: 22em;
-    border-radius: 10%;
+.profile-location::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--portfolio-accent);
+    content: "";
+}
+
+.profile-portrait {
+    width: min(100%, 20rem);
+    aspect-ratio: 4 / 5;
+    justify-self: center;
     overflow: hidden;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border);
+    border-radius: 1.25rem;
+    background: var(--code-bg);
+    box-shadow: var(--shadow);
 }
 
-.AboutmeImageWrapper img {
-    border: 3px dotted transparent;
-    border-radius: 10%;
-    animation: border-smooth 2s infinite linear;
-}
-
-.AboutmeImage {
+.profile-portrait-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
-.AboutmeContentContainertwo {
-    display: flex;
-    justify-content: space-between;
-    margin: 2rem;
-    padding: 1rem;
+.profile-section {
+    margin-top: clamp(3rem, 7vw, 5rem);
 }
 
-.AboutmeContentContainerThree {
-    display: flex;
-    justify-content: space-between;
-    margin: 2rem;
-    padding: 1rem;
+.profile-section-heading {
+    margin-bottom: 1.5rem;
 }
 
-.AboutmeThirdarea {
-    flex: 1;
-}
-
-.AboutmeFourtharea {
-    flex: 1;
-}
-
-.Aboutmeskillsleft {
-    font-size: 1rem;
-    font-weight: 700;
-    text-align: center;
-    letter-spacing: 4px;
-    color: #ff7a1a;
-    text-transform: uppercase;
-}
-
-.Aboutmeskillsleft:hover {
-    transform: translateY(-5px);
-    border-color: #ff7a1a;
-    box-shadow:
-        0 10px 30px rgba(255, 122, 26, 0.2);
-    color: #ff7a1a;
-    background-color: rgba(255, 122, 26, 0.2);
-
-}
-
-.Aboutmeskillsright {
-    width: 100%;
-}
-
-
-
-
-.experience-item {
-    position: relative;
-
-    display: flex;
-
-    justify-content: space-between;
-
-    gap: 2rem;
-
-    padding-bottom: 3rem;
-}
-
-/* Punto que marca cada experiencia. */
-.experience-item::before {
-    content: "";
-    position: absolute;
-    left: -2rem;
-    top: 8px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #d8d8d8;
-}
-
-/* El punto naranja destaca la experiencia activa. */
-.experience-item.active::before {
-    background: #ff7a1a;
-}
-
-/* Texto principal de cada experiencia. */
-.experience-left h3 {
+.profile-section-heading h2 {
     margin: 0;
-    text-align: left;
-    font-size: 1rem;
-    color: var(--experience-left-h3-color);
+    color: var(--text-h);
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
     font-weight: 700;
-    
-
+    letter-spacing: -0.035em;
+    line-height: 1.2;
 }
 
-.experience-left h3 span {
-    font-weight: inherit;
+.profile-skill-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
 }
 
-.experience-left:hover h3 {
-    transform: translateY(-5px);
-
-    border-color: #ff7a1a;
-    background-color: rgba(255, 122, 26, 0.2);
-    box-shadow:
-        0 10px 30px rgba(255, 122, 26, 0.2);
-
-    color: #ff7a1a;
-
+.profile-skill-card,
+.profile-experience-card,
+.profile-education-item {
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    background: var(--bg);
 }
 
-.experience-left span {
-    font-weight: 400;
-    color: #777;
+.profile-skill-card {
+    padding: 1.25rem;
 }
 
-.experience-left p {
-    margin-top: 0.5rem;
-    text-align: left;
-    color: #b0b0b0;
-
-    font-size: 0.8rem;
-
-    line-height: 1.6;
-}
-
-/* Fecha alineada al lado derecho. */
-.experience-date {
-    white-space: nowrap;
-
-    color: #8a8a8a;
-
-    font-size: 1rem;
-
-    margin-top: 0.3rem;
-}
-
-
-.AboutmeFourtharea {
-    flex: 3;
-}
-
-/* Espacio entre los estudios de la lista. */
-.education-list .list-group-item {
-    margin-bottom: 1rem;
-    border: 1px solid #e9e9e9;
-}
-
-.education-list .list-group-item strong {
-    display: block;
-    margin-bottom: 0.5rem;
-}
-
-.education-item {
-    position: relative;
-
-    display: flex;
-
-    justify-content: space-between;
-
-    gap: 2rem;
-
-    padding-bottom: 3rem;
-}
-
-/* Punto que marca cada estudio. */
-.education-item::before {
-    content: "";
-
-    position: absolute;
-
-    left: -2rem;
-    top: 8px;
-
-    width: 10px;
-    height: 10px;
-
-    border-radius: 50%;
-
-    background: #d8d8d8;
-}
-
-/* El punto naranja destaca el estudio activo. */
-.education-item.active::before {
-    background: #ff7a1a;
-}
-
-/* Texto principal de cada estudio. */
-.education-left h3 {
+.profile-skill-card h3,
+.profile-education-item h3 {
     margin: 0;
-    text-align: left;
-    font-size: 1rem;
-
+    color: var(--text-h);
+    font-size: 1.05rem;
     font-weight: 700;
-
 }
 
-.education-item h3 {
-    color: var(--education-h3-color);
+.profile-skill-list,
+.profile-language-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.profile-skill-list li {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--portfolio-accent-soft);
+    border-radius: 999px;
+    background: var(--portfolio-accent-soft);
+    color: var(--text-h);
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+.profile-timeline {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0 0 0 1.25rem;
+    border-left: 2px solid var(--portfolio-accent-soft);
+    list-style: none;
+}
+
+.profile-timeline-item {
+    position: relative;
+}
+
+.profile-timeline-item::before {
+    position: absolute;
+    top: 1.35rem;
+    left: calc(-1.25rem - 0.38rem);
+    width: 0.65rem;
+    height: 0.65rem;
+    border: 2px solid var(--bg);
+    border-radius: 50%;
+    background: var(--portfolio-accent);
+    box-shadow: 0 0 0 1px var(--portfolio-accent);
+    content: "";
+}
+
+.profile-experience-card {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.profile-role-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.profile-company {
+    margin: 0 0 0.35rem;
+    color: var(--portfolio-accent-strong);
+    font-size: 0.86rem;
     font-weight: 700;
-    margin: 0.5rem 0;
 }
 
-.education-item h3 strong {
-    font-weight: inherit;
+.profile-role-heading h3 {
+    margin: 0;
+    color: var(--text-h);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.4;
 }
 
-.education-left:hover h3 {
-    transform: translateY(-5px);
-    border-color: #ff7a1a;
-    background-color: rgba(255, 122, 26, 0.2);
-    box-shadow:
-        0 10px 30px rgba(255, 122, 26, 0.2);
-    color: #ff7a1a;
-
+.profile-duration {
+    flex: 0 0 auto;
+    margin: 0;
+    color: var(--text);
+    font-size: 0.85rem;
+    line-height: 1.5;
 }
 
-.education-left span {
-    font-weight: 400;
-
-    color: #777;
+.profile-role-heading .profile-duration {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
 }
 
-.education-left p {
-    margin-top: 0.5rem;
-    text-align: left;
-    color: #b0b0b0;
-
-    font-size: 0.8rem;
-
-    line-height: 1.6;
+.profile-role-description {
+    margin: 0.9rem 0 0;
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.7;
 }
 
-/* Fecha alineada al lado derecho. */
-.education-date {
-    white-space: nowrap;
-
-    color: #8a8a8a;
-
-    font-size: 1rem;
-
-    margin-top: 0.3rem;
+.profile-achievements {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.8rem 0 0;
+    padding-left: 1.15rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.65;
 }
 
-@keyframes border-smooth {
-    0% {
-        border-color: #ff6b35 transparent transparent transparent;
+.profile-achievements li::marker {
+    color: var(--portfolio-accent-strong);
+}
+
+.profile-details-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 0.8fr);
+    gap: clamp(2rem, 5vw, 4rem);
+}
+
+.profile-details-grid .profile-section {
+    min-width: 0;
+}
+
+.profile-education-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.profile-education-item {
+    padding: 1rem 1.1rem;
+}
+
+.profile-education-item p {
+    margin: 0.4rem 0 0;
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.profile-education-item .profile-duration {
+    color: var(--portfolio-accent-strong);
+    font-size: 0.82rem;
+    font-weight: 650;
+}
+
+.profile-language-list {
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-top: 0;
+}
+
+.profile-language-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.profile-language-item span:first-child {
+    color: var(--text-h);
+    font-weight: 650;
+}
+
+@media (max-width: 760px) {
+    .profile-intro {
+        grid-template-columns: 1fr;
     }
 
-    12.5% {
-        border-color: #ff6b35 #ff6b35 transparent transparent;
+    .profile-intro-copy {
+        order: 1;
     }
 
-    /* transición abajo→derecha */
-    25% {
-        border-color: transparent #ff6b35 transparent transparent;
+    .profile-portrait {
+        order: 0;
+        width: min(65%, 17rem);
     }
 
-    37.5% {
-        border-color: transparent #ff6b35 #ffb627 transparent;
-    }
-
-    /* transición derecha→arriba */
-    50% {
-        border-color: transparent transparent #ffb627 transparent;
-    }
-
-    62.5% {
-        border-color: transparent transparent #ffb627 #f7931e;
-    }
-
-    /* transición arriba→izquierda */
-    75% {
-        border-color: transparent transparent transparent #f7931e;
-    }
-
-    87.5% {
-        border-color: #ff6b35 transparent transparent #f7931e;
-    }
-
-    /* transición izquierda→abajo */
-    100% {
-        border-color: #ff6b35 transparent transparent transparent;
+    .profile-details-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
     }
 }
 
-@keyframes gradientFlowAbout {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+@media (max-width: 520px) {
+    .profile-content {
+        width: min(100% - 1.5rem, 66rem);
+    }
+
+    .profile-skill-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-role-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
