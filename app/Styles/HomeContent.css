@@ -53,8 +53,8 @@
 /* Marco circular que contiene la imagen y las partículas. */
 .homepage-image-wrapper {
   position: relative;
-  width: 400px;
-  height: 400px;
+  width: min(400px, 100%);
+  aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
   /* Esto recorta las partículas */
@@ -70,41 +70,49 @@
 
 @media (max-width: 1024px) {
   .homepage-first-area {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 3rem);
   }
 
   .homepage-first-area-left-side {
     display: flex;
     flex-direction: column;
-    /* En pantallas medianas, el contenido se organiza en una columna. */
     align-items: flex-start;
     width: 100%;
-    order: 2;
   }
 
   .homepage-title {
     width: 100% !important;
-    margin-top: 20px;
-    order: 2;
+    margin-top: 0;
   }
 
   .homepage-subtitle {
     width: 100% !important;
-    margin-top: 10px;
-    order: 3;
+    margin-top: 0;
   }
 
   .homepage-first-area-right-side {
     width: 100%;
-    order: 1;
   }
 
-
   .homepage-image-container {
-    padding-top: 50px;
-    padding-bottom: 50px;
-    margin-left: 10px;
-    order: 1;
+    display: grid;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    place-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-container {
+    padding-top: clamp(6rem, 12vh, 8rem);
+    padding-bottom: 3rem;
+  }
+
+  .homepage-title {
+    font-size: clamp(2.15rem, 8vw, 3rem);
   }
 }
 

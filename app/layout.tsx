@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import CookieNotice from "./Components/CookieNotice";
+import ScrollToTop from "./Components/ScrollToTop";
 import "./globals.css";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'animate.css';
@@ -30,10 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           crossOrigin="anonymous" />
       </head>
       <body id="root" className="Main">
+        <ScrollToTop />
         {/* Aquí se dibuja la página de la ruta que la persona abrió. */}
         {children}
         <CookieNotice />
-        
+
         {/* Font Awesome carga los iconos que usan varios componentes. */}
         <Script
           src="https://kit.fontawesome.com/85576dcff4.js"

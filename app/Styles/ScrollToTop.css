@@ -1,0 +1,73 @@
+.scroll-to-top-sentinel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.scroll-to-top-button {
+  position: fixed;
+  z-index: 1101;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-h);
+  filter: drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 5px var(--bg));
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.5rem);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 0s linear 180ms;
+  visibility: hidden;
+}
+
+.scroll-to-top-button.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition-delay: 0s;
+  visibility: visible;
+}
+
+.scroll-to-top-button svg {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+}
+
+.scroll-to-top-button:hover {
+  transform: translateY(0) scale(1.08);
+}
+
+.scroll-to-top-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+:root:has(.cookie-notice) .scroll-to-top-button {
+  bottom: calc(10rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 600px) {
+  :root:has(.cookie-notice) .scroll-to-top-button {
+    bottom: calc(15rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-to-top-button {
+    transition: none;
+  }
+}
