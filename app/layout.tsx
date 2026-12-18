@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import CookieNotice from "./Components/CookieNotice";
 import "./globals.css";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'animate.css';
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body id="root" className="Main">
         {/* Aquí se dibuja la página de la ruta que la persona abrió. */}
         {children}
+        <CookieNotice />
         
         {/* Font Awesome carga los iconos que usan varios componentes. */}
         <Script
