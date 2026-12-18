@@ -1,7 +1,7 @@
 // Este hook comprueba si el frontend puede comunicarse con el backend.
 
-import React, { useCallback, useState } from 'react';
-import { testApi } from '../../services/apiService';
+import React, { useCallback, useState } from "react";
+import { testApi } from "../../services/apiService";
 
 export function useTestApi() {
   // Guardamos la respuesta para que la pantalla pueda mostrar el estado.
@@ -17,7 +17,7 @@ export function useTestApi() {
       return data;
     } catch (error) {
       console.error(error);
-      const errObj = { error: 'Failed to connect', details: error?.message };
+      const errObj = { error: "Failed to connect", details: error?.message };
       setTestResult(errObj);
       throw errObj;
     } finally {

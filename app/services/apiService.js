@@ -2,17 +2,20 @@
 const API_BASE_URL = "/api/backend";
 
 // Incluimos las cookies porque ahí viaja la sesión de la persona que inició sesión.
-const apiFetch = (url, options = {}) => fetch(url, {
-  ...options,
-  credentials: "include",
-});
+const apiFetch = (url, options = {}) =>
+  fetch(url, {
+    ...options,
+    credentials: "include",
+  });
 
 // Convierte la respuesta en datos y avisa cuando el servidor devuelve un error.
 const readResponse = async (response) => {
   const data = await response.json().catch(() => null);
 
   if (!response.ok || data?.error) {
-    throw new Error(data?.error || data?.message || `Request failed (${response.status})`);
+    throw new Error(
+      data?.error || data?.message || `Request failed (${response.status})`
+    );
   }
 
   return data;

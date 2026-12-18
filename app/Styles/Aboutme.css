@@ -1,11 +1,11 @@
 /* Estilos generales que organizan la página "About Me". */
 .AboutmeContainer {
-    overflow-x: hidden;
-    display: flex;
-    flex-direction: column;
-    position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
 }
 
 .AboutmeContent {
-    flex: 1;
+  flex: 1;
 }

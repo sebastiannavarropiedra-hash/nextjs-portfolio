@@ -1,14 +1,14 @@
-import { useState } from 'react';
-import { updateUsuario } from '../../services/apiService';
+import { useState } from "react";
+import { updateUsuario } from "../../services/apiService";
 
 // Este hook guarda los cambios del formulario y los envía para actualizar un usuario.
 export function usePutUpdateSection() {
   // Estos valores se rellenan con los datos del usuario seleccionado.
   const [formData, setFormData] = useState({
-    ID_Usuario: '',
-    Nombre_Usuario: '',
-    Credencial_Espacial: '',
-    ID_Perfil: '',
+    ID_Usuario: "",
+    Nombre_Usuario: "",
+    Credencial_Espacial: "",
+    ID_Perfil: "",
   });
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -24,7 +24,7 @@ export function usePutUpdateSection() {
 
   // Envía los cambios y conserva la respuesta para que la interfaz pueda mostrarla.
   const handleSubmit = async (eventOrData) => {
-    const isFormEvent = typeof eventOrData?.preventDefault === 'function';
+    const isFormEvent = typeof eventOrData?.preventDefault === "function";
     if (isFormEvent) eventOrData.preventDefault();
     const userData = isFormEvent ? formData : eventOrData || formData;
     setLoading(true);

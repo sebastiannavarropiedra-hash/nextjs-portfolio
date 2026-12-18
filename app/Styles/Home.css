@@ -1,2 +1,4 @@
 /* Mantiene la portada como referencia para los elementos de fondo. */
-.HomeContainer{position:relative;}
+.HomeContainer {
+  position: relative;
+}

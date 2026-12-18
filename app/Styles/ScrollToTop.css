@@ -26,9 +26,7 @@
   opacity: 0;
   pointer-events: none;
   transform: translateY(0.5rem);
-  transition:
-    opacity 180ms ease,
-    transform 180ms ease,
+  transition: opacity 180ms ease, transform 180ms ease,
     visibility 0s linear 180ms;
   visibility: hidden;
 }

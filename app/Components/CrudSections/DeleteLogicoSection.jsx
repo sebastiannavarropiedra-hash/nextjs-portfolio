@@ -1,28 +1,33 @@
 // Este hook marca a una persona como inactiva sin borrar su información.
 
-import React, { useState } from 'react';
-import { deleteLogico } from '../../services/apiService';
+import React, { useState } from "react";
+import { deleteLogico } from "../../services/apiService";
 
 export function useDeleteLogicoSection() {
   // Guardamos el número seleccionado y el estado de la operación.
-  const [userId, setUserId] = useState('');
+  const [userId, setUserId] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
 
   // Pedimos confirmación porque este cambio afecta quién aparece como activo.
   const handleDelete = async (eventOrId) => {
-    const isFormEvent = typeof eventOrId?.preventDefault === 'function';
+    const isFormEvent = typeof eventOrId?.preventDefault === "function";
     if (isFormEvent) eventOrId.preventDefault();
     const id = isFormEvent ? userId : eventOrId || userId;
     if (!id) return false;
 
-    if (!window.confirm('Are you sure you want to mark this user as inactive(Wont appear on active users list)?')) return false;
+    if (
+      !window.confirm(
+        "Are you sure you want to mark this user as inactive(Wont appear on active users list)?"
+      )
+    )
+      return false;
 
     setLoading(true);
     try {
       const data = await deleteLogico(id);
       setResult(data);
-      setUserId('');
+      setUserId("");
       return true;
     } catch (error) {
       console.error(error);

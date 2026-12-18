@@ -3,7 +3,10 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getSession, login } from "../services/apiService";
-import { DEFAULT_AUTH_RETURN_TO, getSafeReturnTo } from "../services/authNavigation.cjs";
+import {
+  DEFAULT_AUTH_RETURN_TO,
+  getSafeReturnTo,
+} from "../services/authNavigation.cjs";
 import ParticlesBackground from "../Components/ParticlesBackground";
 import Navbar from "../Components/Navbar";
 import Footer from "../Components/Footer";
@@ -65,12 +68,15 @@ export default function LoginPage() {
     try {
       await login(email, password);
       const returnTo = getSafeReturnTo(
-        new URLSearchParams(window.location.search).get("returnTo") || DEFAULT_AUTH_RETURN_TO
+        new URLSearchParams(window.location.search).get("returnTo") ||
+          DEFAULT_AUTH_RETURN_TO
       );
       router.replace(returnTo);
       router.refresh();
     } catch (loginError) {
-      setError(loginError instanceof Error ? loginError.message : "Login failed");
+      setError(
+        loginError instanceof Error ? loginError.message : "Login failed"
+      );
     } finally {
       setLoading(false);
     }
@@ -82,25 +88,23 @@ export default function LoginPage() {
   }
 
   return (
-
     <div className="LoginContainer">
       <ParticlesBackground />
 
       <Navbar active="Login" />
 
-
       <div className="LoginContent">
-
         <main className="login-page">
           <form className="login-card" onSubmit={handleSubmit}>
             <h1>Welcome back</h1>
-            <p className="login-subtitle">Sign in to manage your portfolio users.</p>
-              <p className="login-subtitle">For testing you can use the next users:</p> 
-              <p className="login-subtitle">
-              DEMO_READER=lamicok750@bonuscable.com
-              DEMO_READER=JzWM3knnx8FCzKu
-              DEMO_EDITOR=nopobi3305@bonuscable.com
-              DEMO_EDITOR=JzWM3knnx8FCzKu</p>
+            <p className="login-subtitle">Sign in to view current projects.</p>
+            <p className="login-subtitle">
+              For testing you can use the next users:
+            </p>
+            <p className="login-subtitle">
+              DEMO_READER=lamicok750@bonuscable.com DEMO_READER=JzWM3knnx8FCzKu
+              DEMO_EDITOR=nopobi3305@bonuscable.com DEMO_EDITOR=JzWM3knnx8FCzKu
+            </p>
 
             <div className="login-field">
               <label htmlFor="email">Email</label>
@@ -126,7 +130,11 @@ export default function LoginPage() {
               />
             </div>
 
-            {error && <p className="login-error" role="alert">{error}</p>}
+            {error && (
+              <p className="login-error" role="alert">
+                {error}
+              </p>
+            )}
 
             <button className="login-button" type="submit" disabled={loading}>
               {loading ? "Signing in..." : "Sign in"}

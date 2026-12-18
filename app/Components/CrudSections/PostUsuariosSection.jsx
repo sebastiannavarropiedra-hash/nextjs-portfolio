@@ -1,14 +1,14 @@
 // Este hook prepara los datos y envía al backend la solicitud para crear un usuario.
 
-import React, { useState } from 'react';
-import { crearUsuario } from '../../services/apiService';
+import React, { useState } from "react";
+import { crearUsuario } from "../../services/apiService";
 
 export function usePostUsuariosSection() {
   // Los valores empiezan vacíos y se actualizan mientras se completa el formulario.
   const [formData, setFormData] = useState({
-    Nombre_Usuario: '',
-    Credencial_Espacial: '',
-    ID_Perfil: '',
+    Nombre_Usuario: "",
+    Credencial_Espacial: "",
+    ID_Perfil: "",
   });
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -24,7 +24,7 @@ export function usePostUsuariosSection() {
 
   // Envía el formulario y lo limpia cuando el backend confirma la creación.
   const handleSubmit = async (eventOrData) => {
-    const isFormEvent = typeof eventOrData?.preventDefault === 'function';
+    const isFormEvent = typeof eventOrData?.preventDefault === "function";
     if (isFormEvent) eventOrData.preventDefault();
     const userData = isFormEvent ? formData : eventOrData || formData;
     setLoading(true);
@@ -32,9 +32,9 @@ export function usePostUsuariosSection() {
       const data = await crearUsuario(userData);
       setResult(data);
       setFormData({
-        Nombre_Usuario: '',
-        Credencial_Espacial: '',
-        ID_Perfil: '',
+        Nombre_Usuario: "",
+        Credencial_Espacial: "",
+        ID_Perfil: "",
       });
       return data;
     } catch (error) {
@@ -53,8 +53,10 @@ export function usePostUsuariosSection() {
     formData,
     setFormData,
     handleChange,
-    handleSubmit
+    handleSubmit,
   };
 }
 // El formulario visible está en el dashboard, que reutiliza este hook.
-export default function PostUsuariosSection() { return null; };
+export default function PostUsuariosSection() {
+  return null;
+}

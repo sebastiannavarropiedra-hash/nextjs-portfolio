@@ -1,5 +1,5 @@
 /* Estilos del texto que explica la prueba de conexión con el backend. */
-.route-description2{
+.route-description2 {
   text-align: center;
- white-space: pre-line; /* Muestra cada salto de línea del texto. */
+  white-space: pre-line; /* Muestra cada salto de línea del texto. */
 }

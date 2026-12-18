@@ -5,7 +5,13 @@ const BACKEND_URL =
   process.env.BACKEND_URL || "https://backendportfolio-8r5l.onrender.com";
 
 // Solo dejamos pasar las secciones de la API que usa este frontend.
-const ALLOWED_ROOTS = new Set(["auth", "sendemail", "test", "update", "usuarios"]);
+const ALLOWED_ROOTS = new Set([
+  "auth",
+  "sendemail",
+  "test",
+  "update",
+  "usuarios",
+]);
 
 // Este puente hace la llamada desde nuestra app y conserva las cookies de sesión.
 async function forwardToBackend(
@@ -18,9 +24,15 @@ async function forwardToBackend(
   if (
     path.length === 0 ||
     !ALLOWED_ROOTS.has(path[0]) ||
-    path.some((segment) => !/^[\w.-]+$/.test(segment) || segment === "." || segment === "..")
+    path.some(
+      (segment) =>
+        !/^[\w.-]+$/.test(segment) || segment === "." || segment === ".."
+    )
   ) {
-    return Response.json({ error: "Invalid backend API path" }, { status: 404 });
+    return Response.json(
+      { error: "Invalid backend API path" },
+      { status: 404 }
+    );
   }
 
   // El navegador envía la cookie al frontend; aquí la reenviamos al backend.
@@ -48,7 +60,10 @@ async function forwardToBackend(
     });
   } catch (error) {
     console.error("Backend API request failed", error);
-    return Response.json({ error: "Backend API is unavailable" }, { status: 502 });
+    return Response.json(
+      { error: "Backend API is unavailable" },
+      { status: 502 }
+    );
   }
 
   // La respuesta incluye la cookie para que el navegador la guarde en este sitio.
@@ -65,7 +80,9 @@ async function forwardToBackend(
   }
 
   const responseBody =
-    upstream.status === 204 || upstream.status === 205 || upstream.status === 304
+    upstream.status === 204 ||
+    upstream.status === 205 ||
+    upstream.status === 304
       ? null
       : await upstream.arrayBuffer();
 

@@ -1,115 +1,110 @@
 /* Estilos de la barra de navegación y del botón para cambiar el tema. */
 .nav-container {
-    margin: 1rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  margin: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: fixed;
-    top: 1vh;
-    z-index: 999;
-    width: fit-content;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 1vh;
+  z-index: 999;
+  width: fit-content;
 }
 
 .nav-background {
-    position: relative;
-    width: 25rem;
-    height: auto;
-    padding-left: 0%;
-    padding-right: 0%;
-    background: #fff;
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
-    border-radius: 40px;
-    margin: 1em;
+  position: relative;
+  width: 25rem;
+  height: auto;
+  padding-left: 0%;
+  padding-right: 0%;
+  background: #fff;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 40px;
+  margin: 1em;
 }
 
 /* El borde arcoíris se dejó desactivado; la navegación usa estilos más sencillos. */
 
 .nav-list {
-    display: inline-flex;
-    margin: 0;
-    list-style: none;
-    align-items: center;
-    padding: 0%;
+  display: inline-flex;
+  margin: 0;
+  list-style: none;
+  align-items: center;
+  padding: 0%;
 }
 
 .Upperborder {
-    border-top: 2px solid #ff5e00;
-    border-radius: 40px;
+  border-top: 2px solid #ff5e00;
+  border-radius: 40px;
 }
 
 .nav-item {
-    font-weight: bold;
-    text-shadow: 0 2px 4px rgba(92, 92, 92, 0.1);
-    margin: 0.3em;
-        border-radius: 40px;
-
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(92, 92, 92, 0.1);
+  margin: 0.3em;
+  border-radius: 40px;
 }
 
 .nav-item.active a {
-    text-shadow: 0 2px 4px rgba(136, 136, 136, 0.3);
-    image-rendering: crisp-edges;
+  text-shadow: 0 2px 4px rgba(136, 136, 136, 0.3);
+  image-rendering: crisp-edges;
 }
 
 .nav-item a {
-    color: var(--link-color);
+  color: var(--link-color);
 
-    text-decoration: none;
+  text-decoration: none;
 }
 
 .nav-login {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--link-color);
-    font: inherit;
-    font-weight: bold;
-    cursor: pointer;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--link-color);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 .nav-login:disabled {
-    cursor: wait;
-    opacity: 0.65;
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .nav-auth-item {
-    position: relative;
+  position: relative;
 }
 
 .nav-auth-error {
-    position: absolute;
-    top: calc(100% + 0.5rem);
-    right: 0;
-    z-index: 1000;
-    width: max-content;
-    max-width: min(16rem, 80vw);
-    padding: 0.4rem 0.6rem;
-    border-radius: 6px;
-    background: #fff;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
-    color: #b42318;
-    font-size: 0.8rem;
-    line-height: 1.35;
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 1000;
+  width: max-content;
+  max-width: min(16rem, 80vw);
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  color: #b42318;
+  font-size: 0.8rem;
+  line-height: 1.35;
 }
 
 .nav-item a:hover {
-    color: var(--link-color);
-    transition: color 0.3s ease-in-out;
+  color: var(--link-color);
+  transition: color 0.3s ease-in-out;
 }
 
 .theme-toggle {
-    display: flex;
-    align-items: center;
-    height: stretch;
+  display: flex;
+  align-items: center;
+  height: stretch;
 }
-
-
-
-
 
 /* Los ajustes para pantallas pequeñas están desactivados por ahora. */

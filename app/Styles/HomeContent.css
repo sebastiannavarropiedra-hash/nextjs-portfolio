@@ -63,11 +63,6 @@
   isolation: isolate;
 }
 
-
-
-
-
-
 @media (max-width: 1024px) {
   .homepage-first-area {
     grid-template-columns: minmax(0, 1fr);
@@ -116,8 +111,6 @@
   }
 }
 
-
-
 /* Posición y animación de las partículas decorativas. */
 
 .glow {
@@ -126,7 +119,6 @@
   left: 50%;
   border-radius: 50%;
   -webkit-animation: glow 9s linear 8s infinite alternate;
-
 }
 
 .particles {
@@ -135,7 +127,6 @@
   left: calc(50% - 50px);
   width: 100px;
   height: 100px;
-
 }
 
 .rotate {
@@ -187,16 +178,17 @@
   -webkit-animation: pulse 8s linear 0s infinite alternate;
 }
 
-
 @-webkit-keyframes glow {
   0% {
     transform: rotate(0deg);
-    box-shadow: 0 0 60px 20px #56bcf9, 25px 15px 50px 10px #fff, -5px -25px 30px 5px #fff;
+    box-shadow: 0 0 60px 20px #56bcf9, 25px 15px 50px 10px #fff,
+      -5px -25px 30px 5px #fff;
   }
 
   100% {
     transform: rotate(5deg);
-    box-shadow: 0 0 90px 20px #56bcf9, 35px 20px 40px 10px #fff, -30px -30px 40px 5px #fff;
+    box-shadow: 0 0 90px 20px #56bcf9, 35px 20px 40px 10px #fff,
+      -30px -30px 40px 5px #fff;
   }
 }
 
@@ -222,11 +214,11 @@
 
 @-webkit-keyframes size {
   0% {
-    -webkit-transform: scale(.2);
+    -webkit-transform: scale(0.2);
   }
 
   100% {
-    -webkit-transform: scale(.8);
+    -webkit-transform: scale(0.8);
   }
 }
 
@@ -252,37 +244,41 @@
   }
 
   100% {
-    -webkit-transform: scale(.5);
+    -webkit-transform: scale(0.5);
   }
 }
 
 @-webkit-keyframes particle {
   0% {
-    box-shadow: inset 0 0 20px 20px #0079e8, 0 0 50px 10px #0079e8, inset 0 0 80px 80px #269aff;
+    box-shadow: inset 0 0 20px 20px #0079e8, 0 0 50px 10px #0079e8,
+      inset 0 0 80px 80px #269aff;
   }
 
   33.33% {
-    box-shadow: inset 0 0 20px 20px #0079e8, 0 0 130px 10px #0079e8, inset 0 0 50px 50px #269aff;
+    box-shadow: inset 0 0 20px 20px #0079e8, 0 0 130px 10px #0079e8,
+      inset 0 0 50px 50px #269aff;
   }
 
   33.34% {
-    box-shadow: inset 0 0 20px 20px #2693ff, 0 0 50px 10px #2693ff, inset 0 0 80px 80px #52abff;
+    box-shadow: inset 0 0 20px 20px #2693ff, 0 0 50px 10px #2693ff,
+      inset 0 0 80px 80px #52abff;
   }
 
   66.66% {
-    box-shadow: inset 0 0 20px 20px #2693ff, 0 0 130px 10px #2693ff, inset 0 0 50px 50px #52abff;
+    box-shadow: inset 0 0 20px 20px #2693ff, 0 0 130px 10px #2693ff,
+      inset 0 0 50px 50px #52abff;
   }
 
   66.67% {
-    box-shadow: inset 0 0 20px 20px #556be7, 0 0 50px 10px #485fe8, inset 0 0 80px 80px #7d71e8;
+    box-shadow: inset 0 0 20px 20px #556be7, 0 0 50px 10px #485fe8,
+      inset 0 0 80px 80px #7d71e8;
   }
 
   100% {
-    box-shadow: inset 0 0 20px 20px #485fe8, 0 0 130px 10px #485fe8, inset 0 0 50px 50px #7d71e8;
+    box-shadow: inset 0 0 20px 20px #485fe8, 0 0 130px 10px #485fe8,
+      inset 0 0 50px 50px #7d71e8;
   }
 }
-
-
 
 .rotate .angle:nth-child(1) {
   /* Cambia el ángulo de la partícula con el paso del tiempo. */
@@ -304,8 +300,6 @@
   -webkit-animation: position 2s linear 0s infinite;
 }
 
-
-
 .rotate .angle:nth-child(2) {
   /* Cambia el ángulo de la partícula con el paso del tiempo. */
   -webkit-animation: angle 4.95s steps(3) -1.65s infinite alternate;
@@ -325,7 +319,6 @@
   /* Mueve la partícula y la desvanece al final. */
   -webkit-animation: position 1.65s linear -1.65s infinite;
 }
-
 
 .rotate .angle:nth-child(3) {
   /* Cambia el ángulo de la partícula con el paso del tiempo. */
@@ -365,7 +358,8 @@
 }
 
 @keyframes bounce {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
     opacity: 1;
   }

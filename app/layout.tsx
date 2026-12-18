@@ -3,9 +3,8 @@ import Script from "next/script";
 import CookieNotice from "./Components/CookieNotice";
 import ScrollToTop from "./Components/ScrollToTop";
 import "./globals.css";
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'animate.css';
-
+import "bootstrap/dist/css/bootstrap.min.css";
+import "animate.css";
 
 // Estos datos aparecen en la pestaña del navegador y en los resultados compartidos.
 export const metadata: Metadata = {
@@ -19,16 +18,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`h-full antialiased`}
-    >
+    <html lang="en" className={`h-full antialiased`}>
       <head>
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
           integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-          crossOrigin="anonymous" />
+          crossOrigin="anonymous"
+        />
       </head>
       <body id="root" className="Main">
         <ScrollToTop />

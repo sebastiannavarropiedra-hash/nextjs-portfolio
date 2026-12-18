@@ -1,7 +1,7 @@
 // Aquí se guarda la lógica para traer la lista de usuarios y volver a cargarla.
 
-import React, { useState, useEffect } from 'react';
-import { getUsuarios } from '../../services/apiService';
+import React, { useState, useEffect } from "react";
+import { getUsuarios } from "../../services/apiService";
 
 export function useGetUsuariosSection() {
   // Datos y avisos que la pantalla usa mientras espera la respuesta.

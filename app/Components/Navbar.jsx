@@ -9,7 +9,9 @@ import "../Styles/Navbar.css";
 
 const readThemePreference = () => {
   const preference = window.localStorage.getItem("theme");
-  return preference === "light" || preference === "dark" ? preference : "system";
+  return preference === "light" || preference === "dark"
+    ? preference
+    : "system";
 };
 
 const subscribeThemePreference = (callback) => {
@@ -32,7 +34,8 @@ const subscribeSystemPreference = (callback) => {
   return () => colorPreference.removeEventListener("change", callback);
 };
 
-const readSystemDarkMode = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+const readSystemDarkMode = () =>
+  window.matchMedia("(prefers-color-scheme: dark)").matches;
 
 const readServerThemePreference = () => "loading";
 
@@ -55,13 +58,18 @@ export default function Navbar({ active }) {
   const pathname = usePathname();
   const router = useRouter();
   const themeReady = themePreference !== "loading";
-  const darkMode = themePreference === "dark" || (themePreference === "system" && systemDarkMode);
+  const darkMode =
+    themePreference === "dark" ||
+    (themePreference === "system" && systemDarkMode);
 
   useEffect(() => {
     if (!themeReady) return;
 
     const colorScheme = document.querySelector('meta[name="color-scheme"]');
-    colorScheme?.setAttribute("content", themePreference === "system" ? "light dark" : themePreference);
+    colorScheme?.setAttribute(
+      "content",
+      themePreference === "system" ? "light dark" : themePreference
+    );
     document.documentElement.classList.toggle("dark-mode", darkMode);
   }, [darkMode, themePreference, themeReady]);
 
@@ -90,7 +98,9 @@ export default function Navbar({ active }) {
       .catch(() => {
         if (isMounted) {
           setAuthenticated(false);
-          setAuthError("Could not verify your session. Please try logging in again.");
+          setAuthError(
+            "Could not verify your session. Please try logging in again."
+          );
         }
       })
       .finally(() => {
@@ -132,26 +142,54 @@ export default function Navbar({ active }) {
         <div className="nav-background">
           <ul className="nav-list Upperborder ">
             <li className={active === "Home" ? "nav-item active " : "nav-item"}>
-              <Link href="/"><i className="fa-solid fa-house" aria-hidden="true"></i>Home</Link>
+              <Link href="/">
+                <i className="fa-solid fa-house" aria-hidden="true"></i>Home
+              </Link>
             </li>
-            <li className={active === "Aboutme" ? "nav-item active" : "nav-item"}>
-              <Link href="/Aboutme"><i className="fa-solid fa-user" aria-hidden="true"></i>About</Link>
+            <li
+              className={active === "Aboutme" ? "nav-item active" : "nav-item"}
+            >
+              <Link href="/Aboutme">
+                <i className="fa-solid fa-user" aria-hidden="true"></i>About
+              </Link>
             </li>
-            <li className={active === "Projects" ? "nav-item active" : "nav-item"}>
-              <Link href="/Projects"><i className="fa-solid fa-briefcase" aria-hidden="true"></i>Projects</Link>
+            <li
+              className={active === "Projects" ? "nav-item active" : "nav-item"}
+            >
+              <Link href="/Projects">
+                <i className="fa-solid fa-briefcase" aria-hidden="true"></i>
+                Projects
+              </Link>
             </li>
-            <li className={active === "Contact" ? "nav-item active" : "nav-item"}>
-              <Link href="/contact"><i className="fa-solid fa-envelope" aria-hidden="true"></i>Contact</Link>
+            <li
+              className={active === "Contact" ? "nav-item active" : "nav-item"}
+            >
+              <Link href="/contact">
+                <i className="fa-solid fa-envelope" aria-hidden="true"></i>
+                Contact
+              </Link>
             </li>
             <li className="theme-toggle">
               <button
                 type="button"
                 className="btn"
                 onClick={handleThemeToggle}
-                aria-label={themePreference === "system" || !themeReady ? `Switch to ${darkMode ? "light" : "dark"} theme` : "Use system theme"}
-                title={themePreference === "system" || !themeReady ? `Switch to ${darkMode ? "light" : "dark"} theme` : "Use system theme"}
+                aria-label={
+                  themePreference === "system" || !themeReady
+                    ? `Switch to ${darkMode ? "light" : "dark"} theme`
+                    : "Use system theme"
+                }
+                title={
+                  themePreference === "system" || !themeReady
+                    ? `Switch to ${darkMode ? "light" : "dark"} theme`
+                    : "Use system theme"
+                }
               >
-                {darkMode ? <i className="fa-solid fa-sun" aria-hidden="true"></i> : <i className="fa-solid fa-moon" aria-hidden="true"></i>}
+                {darkMode ? (
+                  <i className="fa-solid fa-sun" aria-hidden="true"></i>
+                ) : (
+                  <i className="fa-solid fa-moon" aria-hidden="true"></i>
+                )}
               </button>
             </li>
             <li className="nav-item nav-auth-item">
@@ -161,11 +199,27 @@ export default function Navbar({ active }) {
                 onClick={handleAuthClick}
                 disabled={authLoading || authBusy}
                 aria-busy={authLoading || authBusy}
-                aria-label={authLoading ? "Checking session" : authBusy ? "Updating session" : authenticated ? "Log out" : "Log in"}
+                aria-label={
+                  authLoading
+                    ? "Checking session"
+                    : authBusy
+                    ? "Updating session"
+                    : authenticated
+                    ? "Log out"
+                    : "Log in"
+                }
               >
-                {authLoading || authBusy ? "..." : authenticated ? "Log out" : "Log in"}
+                {authLoading || authBusy
+                  ? "..."
+                  : authenticated
+                  ? "Log out"
+                  : "Log in"}
               </button>
-              {authError && <span className="nav-auth-error" role="alert">{authError}</span>}
+              {authError && (
+                <span className="nav-auth-error" role="alert">
+                  {authError}
+                </span>
+              )}
             </li>
           </ul>
         </div>

@@ -37,7 +37,9 @@ test("login action opens the login form with the current destination", async () 
     pathname: "/Aboutme",
     push: (href) => navigations.push(href),
     replace: () => assert.fail("login should use push"),
-    signOut: async () => { signOutCalled = true; },
+    signOut: async () => {
+      signOutCalled = true;
+    },
     refresh: () => assert.fail("login should not refresh"),
   });
 
@@ -55,7 +57,9 @@ test("logout calls the backend and returns protected Projects to login", async (
     pathname: "/Projects",
     push: () => assert.fail("protected logout should replace the route"),
     replace: (href) => navigations.push(href),
-    signOut: async () => { signOutCalled = true; },
+    signOut: async () => {
+      signOutCalled = true;
+    },
     refresh: () => assert.fail("protected logout should return to login"),
   });
 
@@ -72,7 +76,9 @@ test("logout from a public page refreshes that page", async () => {
     push: () => assert.fail("public logout should not navigate to login"),
     replace: () => assert.fail("public logout should not replace the route"),
     signOut: async () => {},
-    refresh: () => { refreshCalled = true; },
+    refresh: () => {
+      refreshCalled = true;
+    },
   });
 
   assert.equal(refreshCalled, true);
@@ -86,10 +92,18 @@ test("failed logout does not navigate or refresh", async () => {
     runNavbarAuthAction({
       authenticated: true,
       pathname: "/Projects",
-      push: () => { navigationCalled = true; },
-      replace: () => { navigationCalled = true; },
-      signOut: async () => { throw new Error("Backend unavailable"); },
-      refresh: () => { refreshCalled = true; },
+      push: () => {
+        navigationCalled = true;
+      },
+      replace: () => {
+        navigationCalled = true;
+      },
+      signOut: async () => {
+        throw new Error("Backend unavailable");
+      },
+      refresh: () => {
+        refreshCalled = true;
+      },
     }),
     /Backend unavailable/
   );
