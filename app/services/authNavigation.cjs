@@ -1,4 +1,5 @@
-const DEFAULT_AUTH_RETURN_TO = "/Projects";
+// Direct sign-ins go to the protected dashboard, not the public projects page.
+const DEFAULT_AUTH_RETURN_TO = "/dashboard";
 
 function getSafeReturnTo(value) {
   if (
@@ -35,7 +36,7 @@ async function runNavbarAuthAction({
 
   await signOut();
 
-  if (pathname === "/Projects") {
+  if (pathname === "/dashboard") {
     replace(createLoginHref(pathname));
   } else {
     refresh();

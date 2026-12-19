@@ -156,7 +156,7 @@ export default function Navbar({ active }) {
             <li
               className={active === "Projects" ? "nav-item active" : "nav-item"}
             >
-              <Link href="/Projects">
+              <Link href="/projects">
                 <i className="fa-solid fa-briefcase" aria-hidden="true"></i>
                 Projects
               </Link>

@@ -5,6 +5,7 @@ A personal portfolio built with Next.js, React, and CSS. It includes pages for t
 ## Features
 
 - Responsive portfolio pages for Home, About, Projects, and Contact.
+- Extensible project showcase with screenshots, descriptions, technology lists, and demo/source links.
 - Contact form with basic input checks and backend email delivery.
 - User dashboard for viewing, searching, creating, updating, deactivating, reactivating, and deleting users.
 - Login screen backed by an HTTP-only session cookie.
@@ -37,22 +38,23 @@ BACKEND_URL=http://localhost:3003
 
 ## Available commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the local development server on port 3006. |
-| `npm run build` | Create and type-check a production build. |
-| `npm run start` | Serve the production build. |
-| `npm run lint` | Run ESLint. |
+| Command         | Purpose                                          |
+| --------------- | ------------------------------------------------ |
+| `npm run dev`   | Start the local development server on port 3006. |
+| `npm run build` | Create and type-check a production build.        |
+| `npm run start` | Serve the production build.                      |
+| `npm run lint`  | Run ESLint.                                      |
 
 ## Main routes
 
-| Route | Page |
-| --- | --- |
-| `/` | Portfolio home page |
-| `/Aboutme` | Biography, experience, and education |
-| `/contact` | Contact form and social links |
-| `/login` | Sign-in form |
-| `/Projects` | Authenticated user-management dashboard |
+| Route        | Page                                    |
+| ------------ | --------------------------------------- |
+| `/`          | Portfolio home page                     |
+| `/Aboutme`   | Biography, experience, and education    |
+| `/contact`   | Contact form and social links           |
+| `/login`     | Sign-in form                            |
+| `/projects`  | Public project showcase                 |
+| `/dashboard` | Authenticated user-management dashboard |
 
 ## Project layout
 
@@ -62,7 +64,8 @@ app/
   Components/                     Reusable page and dashboard components
   Data/user.js                    Portfolio text and profile information
   Pages/                          Page layouts assembled from components
-  Projects/page.tsx               Session check and dashboard route
+  projects/page.tsx               Public project showcase route
+  dashboard/page.tsx              Session check and dashboard route
   services/apiService.js          Frontend functions for backend requests
   Styles/                         Page and component styles
   login/                          Login page and its styles
@@ -72,7 +75,7 @@ app/
 
 The browser sends API calls to `/api/backend/...` on the same site as the frontend. The Next.js route forwards each request to `${BACKEND_URL}/api/...` and passes along the session cookie. This lets the browser keep the HTTP-only cookie under the frontend's domain instead of relying on a cross-site cookie from the backend.
 
-The Projects page checks the session before displaying the dashboard. This check is for page flow and user experience; it is not a security boundary by itself. The backend must continue checking authentication and permissions on protected API routes.
+The dashboard page checks the session before displaying the user-management tools. This check is for page flow and user experience; it is not a security boundary by itself. The backend must continue checking authentication and permissions on protected API routes. The public Projects page contains portfolio cards and does not change the dashboard API or its authentication.
 
 ## Deployment
 

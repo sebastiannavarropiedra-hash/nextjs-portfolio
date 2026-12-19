@@ -1,4 +1,5 @@
 import yoimage from "../assets/YO.jpg";
+import dashboardPreview from "../assets/user-management-dashboard-preview.svg";
 // Este objeto reúne el texto y las imágenes que se muestran en el portafolio.
 const INFO = {
   // Datos generales que pueden reutilizar distintas páginas.
@@ -138,22 +139,25 @@ const INFO = {
     { name: "English", proficiency: "Advanced" },
   ],
 
-  // Descripción del proyecto que se presenta en el dashboard.
+  // Add future portfolio entries here; ProjectsContent renders each one as a card.
   projects: [
     {
+      id: "user-management-dashboard",
       title: "User Management Dashboard",
       description:
-        "This full-stack project showcases a complete CRUD system with React handling the interactive frontend and Node.js / Express powering the backend API.It features user management with soft delete functionality, comprehensive data validation, and an intuitive dashboard for testing all API endpoints.The application is deployed across multiple platforms: Vercel for the frontend(no login required for demo), Render.com for the backend API, and Supabase.com for the PostgreSQL database. ",
-      logo: "https://cdn.jsdelivr.net/npm/programming-languages-logos/src/javascript/javascript.png",
-      linkText: "View Project",
-      link: "https://github.com",
-      technologies: "React, Node.js, Express, REST API, Database",
-      features: [
-        "Complete CRUD Operations",
-        "Soft Delete Functionality",
-        "Interactive API Dashboard",
-        "User Management",
-        "Data Validation",
+        "A full-stack CRUD dashboard for managing user records, with soft deletion, reactivation, validation, and session-based access to a REST API.",
+      image: dashboardPreview,
+      imageAlt: "Preview of the user-management dashboard interface",
+      demoHref: "/dashboard",
+      repositoryHref:
+        "https://github.com/sebastiannavarropiedra-hash/nextjs-portfolio",
+      technologies: [
+        "Next.js",
+        "React",
+        "Node.js",
+        "Express",
+        "PostgreSQL",
+        "REST API",
       ],
     },
   ],

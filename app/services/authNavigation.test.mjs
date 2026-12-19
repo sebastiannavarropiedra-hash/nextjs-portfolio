@@ -7,7 +7,13 @@ import {
 } from "./authNavigation.cjs";
 
 test("keeps valid in-app destinations after login", () => {
-  for (const pathname of ["/", "/Aboutme", "/Projects", "/contact"]) {
+  for (const pathname of [
+    "/",
+    "/Aboutme",
+    "/projects",
+    "/dashboard",
+    "/contact",
+  ]) {
     assert.equal(getSafeReturnTo(pathname), pathname);
   }
 });
@@ -18,9 +24,9 @@ test("rejects external, malformed, and login-loop return destinations", () => {
     "//example.com",
     "javascript:alert(1)",
     "/\\example.com",
-    "/login?returnTo=/Projects",
+    "/login?returnTo=/dashboard",
   ]) {
-    assert.equal(getSafeReturnTo(pathname), "/Projects");
+    assert.equal(getSafeReturnTo(pathname), "/dashboard");
   }
 });
 
@@ -48,13 +54,13 @@ test("login action opens the login form with the current destination", async () 
   assert.equal(signOutCalled, false);
 });
 
-test("logout calls the backend and returns protected Projects to login", async () => {
+test("logout calls the backend and returns protected dashboard to login", async () => {
   const navigations = [];
   let signOutCalled = false;
 
   await runNavbarAuthAction({
     authenticated: true,
-    pathname: "/Projects",
+    pathname: "/dashboard",
     push: () => assert.fail("protected logout should replace the route"),
     replace: (href) => navigations.push(href),
     signOut: async () => {
@@ -64,15 +70,15 @@ test("logout calls the backend and returns protected Projects to login", async (
   });
 
   assert.equal(signOutCalled, true);
-  assert.deepEqual(navigations, ["/login?returnTo=%2FProjects"]);
+  assert.deepEqual(navigations, ["/login?returnTo=%2Fdashboard"]);
 });
 
-test("logout from a public page refreshes that page", async () => {
+test("logout from a public Projects page refreshes that page", async () => {
   let refreshCalled = false;
 
   await runNavbarAuthAction({
     authenticated: true,
-    pathname: "/",
+    pathname: "/projects",
     push: () => assert.fail("public logout should not navigate to login"),
     replace: () => assert.fail("public logout should not replace the route"),
     signOut: async () => {},
@@ -91,7 +97,7 @@ test("failed logout does not navigate or refresh", async () => {
   await assert.rejects(
     runNavbarAuthAction({
       authenticated: true,
-      pathname: "/Projects",
+      pathname: "/dashboard",
       push: () => {
         navigationCalled = true;
       },

@@ -97,7 +97,9 @@ export default function LoginPage() {
         <main className="login-page">
           <form className="login-card" onSubmit={handleSubmit}>
             <h1>Welcome back</h1>
-            <p className="login-subtitle">Sign in to view current projects.</p>
+            <p className="login-subtitle">
+              Sign in to access the user-management dashboard.
+            </p>
             <p className="login-subtitle">
               For testing you can use the next users:
             </p>

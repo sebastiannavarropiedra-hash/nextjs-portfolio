@@ -1,6 +1,6 @@
 // Aquí se guarda la lógica para traer la lista de usuarios y volver a cargarla.
 
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { getUsuarios } from "../../services/apiService";
 
 export function useGetUsuariosSection() {
@@ -9,13 +9,8 @@ export function useGetUsuariosSection() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // La primera vez que aparece el panel, pedimos la lista automáticamente.
-  useEffect(() => {
-    fetchData();
-  }, []);
-
   // También se puede llamar esta función desde el botón "Refresh Users".
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoading(true);
     try {
       const data = await getUsuarios();
@@ -30,7 +25,27 @@ export function useGetUsuariosSection() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  // La primera vez que aparece el panel, pedimos la lista automáticamente.
+  useEffect(() => {
+    const loadUsers = async () => {
+      // Initial loading is already active; update it after this request settles.
+      try {
+        const data = await getUsuarios();
+        const users = Array.isArray(data?.datos) ? data.datos : [];
+        setUsuarios(users);
+        setError(null);
+      } catch (err) {
+        console.error(err);
+        setError(err.message || "Failed to fetch users");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    void loadUsers();
+  }, []);
 
   // Compartimos los datos y sus controles con el dashboard.
   return { usuarios, loading, error, fetchData, setUsuarios };
